@@ -14,6 +14,7 @@ This wiki documents memory safety verification experiments using the **cir2c** t
 - [Experiment 3: SV-COMP Benchmarks](Experiment-3-SV-COMP-Benchmarks)
 - [Experiment 4: CVE Reproduction](Experiment-4-CVE-Reproduction)
 - [Experiment 5: C++ CVE via cir2c OM](Experiment-5-CPP-CVE-via-cir2c-OM)
+- [Experiment 6: Verifier Comparison (CBMC, ESbmc, Theta BMC)](Experiment-6-Verifier-Comparison)
 
 ### Results
 - [Results Summary](Results-Summary)
@@ -25,3 +26,6 @@ This wiki documents memory safety verification experiments using the **cir2c** t
 - [cir2c discussion #14](https://github.com/ftsrg/cir2c/discussions/14)
 - [Theta repository](https://github.com/ftsrg/theta)
 - [CPAchecker](https://cpachecker.sosy-lab.org/)
+- [CBMC](https://www.cprover.org/cbmc/)
+- [ESbmc](https://esbmc.github.io/)
+- [SV-COMP benchmarks](https://github.com/sosy-lab/sv-benchmarks)
