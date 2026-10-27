@@ -29,7 +29,7 @@ per-project notes above.
 
 ## Pipeline tasks (carried over)
 
-- Re-run **uriparser 0.9.5** (CVE-2018-19198, ~16 C TUs) through cir-merge +
+- Re-run **uriparser 0.9.5** (CVE-2021-46141, invalid free, ~16 C TUs) through cir-merge +
   CPAchecker / Theta and record verdicts
   ([Experiment 5](Experiment-5-Real-Project-Corpus)).
 - Isolate the **tinyxml2** translated-program segfault (suspected cir2c
