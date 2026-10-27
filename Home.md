@@ -19,7 +19,7 @@ fallback where Theta cannot yet handle the translated code.
 
 ## Experiments
 
-- [Experiment 1 — Multi-TU C++ use-after-free, caught by Theta](Experiment-1-Multi-TU-UAF-via-Theta) — **headline result**
+- [Experiment 1 — Multi-TU C++ use-after-free, caught by Theta](Experiment-1-Multi-TU-UAF-via-Theta)
 - [Experiment 2 — Multi-TU C++ heap out-of-bounds, caught by CPAchecker](Experiment-2-Multi-TU-OOB-via-CPAchecker)
 - [Experiment 3 — cir-merge's supported subset (and where jsoncpp falls outside it)](Experiment-3-cir-merge-Supported-Subset)
 - [Experiment 4 — A Theta memory-safety soundness gap (theta#656)](Experiment-4-Theta-Memsafety-Soundness)
