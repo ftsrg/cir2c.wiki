@@ -283,9 +283,12 @@ Per TU, real libc++ (`run-cir2c.sh --mlir`, release toolchain + PR #15 cir2c):
 
 | Merge | real libc++ | OMs (full set) | OMs without the broken C wrappers |
 |---|---|---|---|
-| `--merge c` | rc 0, 15,489 C lines (660,857 bytes) | rc 2 | **TODO** |
-| `--merge cir` | **TODO** (first run: > 600 s on a loaded machine, rerun pending) | rc 2 | **TODO** |
-| per-TU sizes | see above | — | **TODO** |
+| `--merge c` | rc 0, 15,489 C lines (660,857 bytes), 77 s | rc 2 | rc 0, byte-identical to real |
+| `--merge cir` | rc 0, 23,130 C lines (974,522 bytes), 160 s | rc 2 | rc 0, byte-identical to real |
+| per-TU CIR and C | see above | rc 2 | byte-identical to real |
+
+(An earlier `--merge cir` run exceeded 600 s only because the machine was
+loaded by the ESBMC sweep.)
 
 **With the full OM set, both TUs fail in Clang** (rc 2): the OM `<cstdio>`
 uses `__builtin_nondet_int`, which is not a Clang builtin. tinyxml2 is a C-style
@@ -294,8 +297,12 @@ C++ project, so the only OMs it hits are the C-library wrappers.
 The third column uses a copy of `libcxx-om/c++/v1` without `cstdio`, `cstdlib`,
 `cstring`, `ctime`, `cmath` and `stddef.h` (the wrappers that do not compile),
 so only `cctype`, `climits`, `cstddef` and `cstdint` are modelled and the rest
-falls back to libc++. **TODO:** record the sizes. Expected: almost no change,
-because tinyxml2 uses no STL containers.
+falls back to libc++. **The CIR of both TUs and both merged C outputs are
+byte-identical to the real-libc++ run.** These four wrappers only re-include the
+C headers, and tinyxml2 uses no STL containers, so the OMs change nothing.
+For a project like tinyxml2, the OMs help only once the C-library wrappers
+(`cstdio`, `cstdlib`, `cstring`) work and actually model `malloc`, `memcpy`,
+`strlen`, `fopen` and so on.
 
 ## 7. Verification (secondary)
 
