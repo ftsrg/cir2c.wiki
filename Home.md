@@ -1,31 +1,44 @@
-# cir2c Verification Experiments
+# cir2c Multi-TU C++ Memory-Safety Verification
 
-This wiki documents memory safety verification experiments using the **cir2c** toolchain (ClangIR → C) combined with formal verifiers (**Theta**, **CPAchecker**).
+This wiki documents experiments that verify **memory-safety properties of
+multi–translation-unit C++ programs** through the **cir2c** toolchain.
 
-## Table of Contents
+```
+per-TU C++  --clang++ -emit-cir-->  CIR (.mlir)  --cir-merge-->  one CIR module
+            --cir2c-->  C  --verifier-->  Safe / Unsafe (+ witness)
+```
 
-### Toolchain
-- [Toolchain Setup](Toolchain-Setup)
-- [Toolchain Limitations](Toolchain-Limitations)
+cir2c lowers ClangIR to C so that off-the-shelf C memory-safety verifiers
+(**Theta**, **CPAchecker**) can analyse C++. For several TUs, **cir-merge**
+first merges the per-TU CIR modules into one; it is conservative and rejects
+inputs outside its supported subset with a diagnostic rather than merging
+approximately. The textual C-level merge (`--merge c`) is **not** used here.
 
-### Experiments
-- [Experiment 1: Theta KIND Backend](Experiment-1-Theta-KIND-Backend)
-- [Experiment 2: CPAchecker Real Code](Experiment-2-CPAchecker-Real-Code)
-- [Experiment 3: SV-COMP Benchmarks](Experiment-3-SV-COMP-Benchmarks)
-- [Experiment 4: CVE Reproduction](Experiment-4-CVE-Reproduction)
-- [Experiment 5: C++ CVE via cir2c OM](Experiment-5-CPP-CVE-via-cir2c-OM)
-- [Experiment 6: Verifier Comparison (CBMC, ESbmc, Theta BMC)](Experiment-6-Verifier-Comparison)
+Preferred verifier: **Theta** (ftsrg). CPAchecker is used as a more capable
+fallback where Theta cannot yet handle the translated code.
 
-### Results
+## Experiments
+
+- [Experiment 1 — Multi-TU C++ use-after-free, caught by Theta](Experiment-1-Multi-TU-UAF-via-Theta) — **headline result**
+- [Experiment 2 — Multi-TU C++ heap out-of-bounds, caught by CPAchecker](Experiment-2-Multi-TU-OOB-via-CPAchecker)
+- [Experiment 3 — cir-merge's supported subset (and where jsoncpp falls outside it)](Experiment-3-cir-merge-Supported-Subset)
+- [Experiment 4 — A Theta memory-safety soundness gap (theta#656)](Experiment-4-Theta-Memsafety-Soundness)
+- [Experiment 5 — Larger real-project corpus (in progress)](Experiment-5-Real-Project-Corpus)
+
+## Results & reference
+
 - [Results Summary](Results-Summary)
 - [Witness Traces](Witness-Traces)
+- [Toolchain Setup](Toolchain-Setup)
+- [Toolchain Limitations](Toolchain-Limitations)
+- [Backlog](Backlog)
 
-## Quick Links
+## Links
 
-- [cir2c repository](https://github.com/ftsrg/cir2c)
-- [cir2c discussion #14](https://github.com/ftsrg/cir2c/discussions/14)
-- [Theta repository](https://github.com/ftsrg/theta)
-- [CPAchecker](https://cpachecker.sosy-lab.org/)
-- [CBMC](https://www.cprover.org/cbmc/)
-- [ESbmc](https://esbmc.github.io/)
+- [cir2c](https://github.com/ftsrg/cir2c) · [discussion #14](https://github.com/ftsrg/cir2c/discussions/14)
+- [Theta](https://github.com/ftsrg/theta) · [CPAchecker](https://cpachecker.sosy-lab.org/)
 - [SV-COMP benchmarks](https://github.com/sosy-lab/sv-benchmarks)
+
+> **Status (2026-10-27):** rewritten to cover the multi-TU `cir-merge` pipeline.
+> Earlier single-file "inlined project" experiments were removed; items still to
+> run are marked **TODO** on the pages below and in the [Backlog](Backlog).

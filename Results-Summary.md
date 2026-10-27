@@ -1,35 +1,46 @@
 # Results Summary
 
-## Across All Experiments
+All experiments use the multi-TU pipeline
+`clang++ -emit-cir → cir-merge → cir2c → C → verifier`, property
+**valid-memsafety** (valid-deref / valid-free / valid-memtrack), architecture
+LP64. Preferred verifier Theta 8.4.0 (svcomp, portfolio STABLE); CPAchecker
+4.2.2 (SMG) as the more capable fallback.
 
-| Experiment | Verifier | Projects | Bugs Found | False Positives | Missed |
-|------------|----------|----------|------------|-----------------|--------|
-| 1: Theta KIND | Theta KIND + Z3 | 9 synthetic | 9/9 confirmed | 0 | 0 |
-| 1b: MathSAT | Theta BMC + MathSAT | 9 synthetic | 4 Safe, 4 Unsafe, 3 TIMEOUT | 0 | 0 |
-| 2: CPAchecker real code | CPAchecker SMG | 10 real projects | 0 (all Safe) | 0 | N/A |
-| 3: SV-COMP | Theta + CPAchecker | 9 benchmarks | 4 Theta, 9 CPAchecker | 1 (Theta) | 2 (Theta) |
-| 4: CVE reproduction | CPAchecker SMG | 4 CVEs | 4/4 confirmed | 0 | 0 |
-| 5: C++ CVE via OM | CPAchecker SMG | 1 C++ CVE | 1/1 confirmed | 0 | 0 |
-| 6: Verifier comparison | CBMC, ESbmc, CPAchecker, Theta BMC | 1 C++ CVE | 3/3 confirmed (CBMC, ESbmc, CPAchecker) | 0 | Theta BMC crashes |
+| # | Program | Lang / TUs | Verifier | Verdict | Ground truth (ASan) |
+|---|---------|-----------|----------|---------|---------------------|
+| 1 | uaf-virt (UAF via virtual call) | C++ / 2 | **Theta** | **Unsafe** (valid-deref, trace 28) | heap-use-after-free ✓ |
+| 1 | ok-virt (control) | C++ / 2 | Theta | Safe ✓ | no fault |
+| 2 | mtu-oob (heap OOB read) | C++ / 2 | **CPAchecker** | **FALSE** (valid-deref) | heap-buffer-overflow ✓ |
+| 2 | mtu-oob, same C | C++ / 2 | Theta | Safe ✗ (miss) | → [#656](https://github.com/ftsrg/theta/issues/656) |
+| 3 | jsoncpp | C++ / 2 | — | cir-merge rejects (outside subset) | n/a |
+| 4 | theta-oob-mintest | C / 1 | Theta | Safe ✗ | heap-buffer-overflow ✓ → #656 |
 
-## Key Conclusions
+Non-virtual buffer variants (`ok-nv`, `oob-nv`) currently trip Theta's BMC
+(timeout; Z3 back-transform `array-ext` unsupported) — tool failures, not
+soundness results; not chased.
 
-1. **Theta KIND** works for simple patterns but is limited by Z3 legacy solver
-2. **Theta BMC + MathSAT + bitvectors** extends to loops and arrays, but not pointer-to-pointer or memset
-3. **CPAchecker SMG** is the most capable: handles pointer-to-pointer, while loops, memset/memcpy, struct fields, linked lists
-4. **CBMC and ESbmc** are viable alternatives for cir2c-translated C code, both confirming UAF bugs
-5. **Theta BMC** cannot handle cir2c output at all — monolithic adapter crashes on function calls
-6. **Well-tested projects are Safe**: jansson, mbedtls, pugixml, jwt-cpp, mosh, crc32c, libmemory, nanomsg
-7. **CVEs are reproducible**: Both CPAchecker and ASan independently confirm known vulnerabilities
-8. **C++ via cir2c OM** works for class-based UAF patterns without libc++ dependency
+## Conclusions
 
-## Dead Ends to Avoid
+1. **Multi-TU C++ memory-safety violations are caught end to end** through
+   cir2c + cir-merge + a verifier. The strongest case — a use-after-free through
+   a virtual call, spanning two TUs — is caught by **Theta** (the preferred
+   verifier); a heap OOB is caught by **CPAchecker**.
+2. **Theta vs CPAchecker.** Theta handles the virtual-dispatch / UAF path
+   cleanly (Unsafe and the Safe control both correct) but trips on some
+   array / non-virtual shapes and has a **soundness gap on constant-offset
+   heap-OOB reads** ([theta#656](https://github.com/ftsrg/theta/issues/656)).
+   CPAchecker SMG is the more capable fallback and caught every violation here.
+3. **cir-merge is conservative by design** — it merges its supported CIR subset
+   and rejects out-of-subset inputs with a diagnostic (e.g. jsoncpp) rather than
+   merging approximately.
+4. The **textual C-level merge (`--merge c`) is not pursued**; the semantic
+   `cir-merge` is used throughout.
 
-- **CEGAR + MathSAT + bitvectors**: MathSAT eager BV solver doesn't support proof generation
-- **CEGAR + MathSAT model parsing**: AssertionError at SmtLibItpSolver.extractModel for complex encodings
-- **Theta + pointer-to-pointer**: Monolithic adapter crashes on `T **` types
-- **Theta + memset/memcpy**: ClassCastException in MemoryFunctionsPass
-- **Theta BMC + cir2c output**: Monolithic adapter crashes on function calls (CallLabel, ReturnLabel)
-- **cir2c + libc++ headers**: CIR clang built without system C headers
-- **CPAchecker + cir2c output**: valid-memtrack false positives from prototype mismatches
-- **Full httplib.h via CIR clang**: `normalize_target()` returns complex struct that CIR backend cannot lower
+## Honest limitations / open items
+
+- Large STL-heavy C++ (jsoncpp) is outside cir-merge's subset today.
+- tinyxml2 translates and merges, but the translated program segfaults — a
+  suspected cir2c translation bug to isolate.
+- Theta BMC can crash on cir2c output under some backends (monolithic adapter);
+  note it does **not** crash on ordinary function calls under the svcomp
+  portfolio — see [Toolchain Limitations](Toolchain-Limitations).

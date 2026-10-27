@@ -1,90 +1,42 @@
 # Toolchain Setup
 
-## cir2c
+## cir2c + cir-merge
 
-**Version:** eb2a332 release
-**Download:** `https://github.com/ftsrg/cir2c/releases/download/eb2a332/cir2c-eb2a332.zip`
+- **cir2c** lowers ClangIR (CIR) to C. **cir-merge** merges several TUs' CIR into
+  one module before translation (conservative; rejects out-of-subset input).
+- Build (CI method), against the ClangIR toolchain at `$CIR2C_LLVM_PREFIX`:
+  ```bash
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCIR2C_LLVM_PREFIX=/opt/cir
+  cmake --build build --target cir2c cir-merge
+  ```
+- Multi-TU run:
+  ```bash
+  CIR_MERGE_BIN=build/cir-merge CIR2C_BIN=build/cir2c \
+    ./run-cir2c.sh --merge cir file1.cpp file2.cpp out.c
+  ```
+  (`--merge c`, the textual merge, is not used in these experiments.)
 
-**Pipeline:**
-```
-C++ source → clang++ -emit-cir → CIR (.mlir) → cir2c → C output → Verifier
-```
+## Theta (preferred verifier)
 
-**run-cir2c.sh usage:**
-```bash
-# Single file
-./run-cir2c.sh input.cpp output.c
+- **Theta 8.4.0**, svcomp distribution (`theta.jar`, `lib/`, `solvers/`):
+  ```bash
+  java -Xss120m -Xmx4g -jar theta.jar --input out.i \
+    --svcomp --portfolio STABLE --property valid-memsafety.prp \
+    --architecture LP64 --smt-home solvers
+  ```
+  Winning config on the UAF case: **BMC-Z3:new-true**.
 
-# Multi-file (C-level merge)
-./run-cir2c.sh --merge c file1.cpp file2.cpp output.c
+## CPAchecker (fallback)
 
-# Multi-file (CIR-level merge)
-./run-cir2c.sh --merge cir file1.cpp file2.cpp output.c
-```
+- **CPAchecker 4.2.2**, SMG memory-safety config:
+  ```bash
+  cpachecker --config svcomp27--memorysafety.properties \
+    --spec valid-memsafety.prp out.i
+  ```
 
-## cir2c Operational-Models Branch
+## Inputs
 
-**Branch:** `operational-models`
-**Location:** `/data/cloud-home/cir2c-om/`
-**Purpose:** Alternative C++ to C mapping with operational semantics models
-
-**Pipeline:**
-```
-C++ → clang++ (CIR clang, cir2c-om) -emit-cir → cir2c (OM branch) → C → Verifier
-```
-
-**Usage:**
-```bash
-cd /data/cloud-home/cir2c-om
-CIR2C_BIN=/data/cloud-home/cir2c-om/build/cir2c \
-  ./run-cir2c.sh input.cpp output.c
-```
-
-**Limitations:** Same as main cir2c release, plus the CIR clang calling convention issue for complex structs.
-
-## Theta
-
-**Repository:** `ftsrg/theta`
-**Binary:** `subprojects/xcfa/xcfa-cli/build/install/theta-xcfa-cli/bin/theta-xcfa-cli`
-
-**Key configurations:**
-
-| Backend | Solver | Flags | Use case |
-|---------|--------|-------|----------|
-| KIND | Z3 legacy | `--backend KIND --property-value MEMSAFETY` | Simple loop-free code |
-| BMC | MathSAT + bitvectors | `--backend BMC --bmc-solver mathsat:latest --arithmetic bitvector` | Code with loops, arrays |
-| CEGAR | MathSAT | `--backend CEGAR --abstraction-solver mathsat:latest --refinement-solver mathsat:latest` | Interpolation-based |
-
-**MathSAT installation:** Download MathSAT 5.6.12, install at `~/.theta/mathsat/5.6.12/` with `solver-args.txt` and `solver-info.txt`.
-
-## CPAchecker
-
-**Version:** 4.2 (Zenodo release)
-**Solver:** MathSAT 5.6.11 (bundled)
-
-**Working configuration:**
-```bash
-cpachecker --config svcomp26--memorysafety.properties input.c
-```
-
-**Note:** Use `svcomp26--memorysafety.properties` to avoid valid-memtrack false positives on cir2c-generated code.
-
-## CBMC
-
-**Version:** 6.8.0
-**Installation:** Extract from `.deb` package (`cbmc_6.8.0_amd64.deb`)
-
-**Usage:**
-```bash
-cbmc --default-unwind 16 input.c
-```
-
-## ESbmc
-
-**Version:** 8.6.0
-**Installation:** GitHub release `esbmc-linux.zip`
-
-**Usage:**
-```bash
-esbmc input.c
-```
+- Property: `valid-memsafety.prp` (valid-deref / valid-free / valid-memtrack),
+  from sv-benchmarks.
+- cir2c output is preprocessed (gnu11) before the verifier; some cases need
+  small stubs (e.g. for `__builtin_*`) — see the case runners.
