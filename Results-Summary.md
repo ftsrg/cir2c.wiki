@@ -36,6 +36,17 @@ soundness results; not chased.
 4. The **textual C-level merge (`--merge c`) is not pursued**; the semantic
    `cir-merge` is used throughout.
 
+## Operational models (Experiment 6)
+
+[Experiment 6](Experiment-6-Operational-Models) compares the CIR and the C
+output with and without the `libcxx-om` headers of
+[PR #15](https://github.com/ftsrg/cir2c/pull/15), both with
+`--no-externalize-std`. On the 126 ESBMC STL tests that translate in both
+modes, the OMs shrink CIR to ~9% and C to ~7% of the lines (median) and remove
+all exception checks and bodiless libc++ externs. But 322 of 470 tests
+translate only with real libc++: several OM headers do not compile and common
+API is missing.
+
 ## Honest limitations / open items
 
 - Large STL-heavy C++ (jsoncpp) is outside cir-merge's subset today.

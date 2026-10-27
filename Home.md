@@ -24,6 +24,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Experiment 3 — cir-merge's supported subset (and where jsoncpp falls outside it)](Experiment-3-cir-merge-Supported-Subset)
 - [Experiment 4 — A Theta memory-safety soundness gap (theta#656)](Experiment-4-Theta-Memsafety-Soundness)
 - [Experiment 5 — Larger real-project corpus (in progress)](Experiment-5-Real-Project-Corpus)
+- [Experiment 6 — Operational models of the C++ standard library (PR #15)](Experiment-6-Operational-Models)
 
 ## Results & reference
 
