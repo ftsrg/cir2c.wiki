@@ -7,7 +7,7 @@ current `cir-merge` binary and a verifier before it is recorded here.
 
 | Project | Lang | TUs | Status |
 |---------|------|-----|--------|
-| uriparser 0.9.5 (CVE-2018-19198, invalid free) | C | ~16 | **TODO** — re-run cir-merge + CPAchecker/Theta (ASan already reproduces the bad free on the translated C) |
+| uriparser 0.9.5 (CVE-2021-46141, invalid free in `uriFreeUriMembers`/`uriMakeOwner`; fixed 0.9.6) | C | ~16 | **TODO** — re-run cir-merge + CPAchecker/Theta (ASan already reproduces the bad free on the translated C) |
 | tinyxml2 10.1.0 | C++ | 2 | **TODO** — cir-merge succeeds (~23k lines) but the translated program segfaults; isolate whether this is a cir2c **translation** bug vs. a real fault |
 | jsoncpp | C++ | 2 | merge rejected — see [Experiment 3](Experiment-3-cir-merge-Supported-Subset) |
 | cpp-httplib | C++ | header-only | out of scope for multi-TU; full `httplib.h` currently exceeds cir2c (CIR x86_64 calling-convention lowering of a complex struct) |
