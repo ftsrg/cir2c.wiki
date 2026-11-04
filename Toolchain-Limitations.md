@@ -9,9 +9,12 @@ cases named; *inherited* = reported by earlier runs, plausible, not re-checked.
   on explicit prototypes / `-resource-dir`; some cases add small stubs.
   *(observed)*
 - **Complex-struct calling convention**: CIR cannot lower `cir.func` for some
-  complex packed structs on x86_64 (e.g. a nested-`std::string` / `std::array`
-  struct in cpp-httplib), which blocks whole-header C++ like `httplib.h`.
-  *(inherited)*
+  by-value classes on x86_64 (`Json::Value` with its union member, a
+  nested-`std::string` struct in cpp-httplib). `--no-call-conv-lowering` gets past
+  it, and is unsound: an object with a move constructor is then destroyed twice.
+  *(observed)*
+- **Virtual inheritance**: construction tables (VTTs) are not lowered, and such a
+  program crashes when translated. *(observed)*
 
 ## cir-merge
 
@@ -19,6 +22,15 @@ cases named; *inherited* = reported by earlier runs, plausible, not re-checked.
   not merged approximately. jsoncpp is rejected (unclassified `cold` attribute;
   divergent `linkonce_odr std::string operator+`). *(observed —
   [Experiment 3](Experiment-3-cir-merge-Supported-Subset))*
+
+## Theta, frontend (8.9, large programs)
+
+- Full inlining is exponential on a real call graph: use `--no-inlining` to dump. *(observed)*
+- Indirect calls dispatch over every function of the same arity (347 candidates on
+  the Agent). *(observed)*
+- `pthread_create` needs a direct start routine, so real libc++'s wrapper is
+  refused. *(observed)*
+- Floats in the bytes memory model need `--separate-float-cells`. *(observed)*
 
 ## Theta (8.4.0, svcomp)
 

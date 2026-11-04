@@ -15,6 +15,22 @@
     ./run-cir2c.sh --merge cir file1.cpp file2.cpp out.c
   ```
   (`--merge c`, the textual merge, is not used in these experiments.)
+- One TU of several, for a linker or Theta's multi-TU frontend:
+  ```bash
+  ./run-cir2c.sh --tu-part --no-externalize-std --include libcxx-om/c++/v1 tu.cpp tu.c
+  ```
+- A prebuilt toolchain with everything is the image
+  `ghcr.io/ftsrg/cir2c-llvm:<the revision in llvm-version.txt>`; build cir2c inside it.
+
+## Dumping an XCFA
+
+```bash
+java -Xss512m -Xmx8g -jar theta-xcfa-cli-all.jar --input-type C --input in.c --backend NONE \
+  --enable-xcfa-serialization --output-directory out --architecture LP64 --no-inlining
+```
+
+The input can be a `.yml` with several `input_files`, which the frontend links. See
+[Experiment 7](Experiment-7-Multi-TU-STL-XCFA). Theta needs JDK 21 to build.
 
 ## Theta (preferred verifier)
 

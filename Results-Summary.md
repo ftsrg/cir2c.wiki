@@ -12,12 +12,22 @@ LP64. Preferred verifier Theta 8.4.0 (svcomp, portfolio STABLE); CPAchecker
 | 1 | ok-virt (control) | C++ / 2 | Theta | Safe ✓ | no fault |
 | 2 | mtu-oob (heap OOB read) | C++ / 2 | **CPAchecker** | **FALSE** (valid-deref) | heap-buffer-overflow ✓ |
 | 2 | mtu-oob, same C | C++ / 2 | Theta | Safe ✗ (miss) | → [#656](https://github.com/ftsrg/theta/issues/656) |
-| 3 | jsoncpp | C++ / 2 | — | cir-merge rejects (outside subset) | n/a |
+| 3 | jsoncpp | C++ / 2 | — | cir-merge rejected then; merges now, see below | n/a |
 | 4 | theta-oob-mintest | C / 1 | Theta | Safe ✗ | heap-buffer-overflow ✓ → #656 |
 
 Non-virtual buffer variants (`ok-nv`, `oob-nv`) currently trip Theta's BMC
 (timeout; Z3 back-transform `array-ext` unsupported) — tool failures, not
 soundness results; not chased.
+
+## Frontend only, not verified
+
+| # | Program | Lang / TUs | Result |
+|---|---------|-----------|--------|
+| 7 | Micro XRCE-DDS Agent + Fast-CDR | C++ / 47 | XCFA through both pipelines: about 6,440 procedures, 331,000 edges, 12 min |
+| 7 | tinyxml2 | C++ / 2 | identical XCFA sizes through both; own test suite 517 of 517 when translated |
+| 7 | jsoncpp | C++ / 4 | XCFA through both, with an unsound option; translated runner crashes |
+
+See [Experiment 7](Experiment-7-Multi-TU-STL-XCFA).
 
 ## Conclusions
 

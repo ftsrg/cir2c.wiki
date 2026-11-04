@@ -8,8 +8,9 @@ current `cir-merge` binary and a verifier before it is recorded here.
 | Project | Lang | TUs | Status |
 |---------|------|-----|--------|
 | uriparser 0.9.5 (CVE-2021-46141, invalid free in `uriFreeUriMembers`/`uriMakeOwner`; fixed 0.9.6) | C | ~16 | **TODO** — re-run cir-merge + CPAchecker/Theta (ASan already reproduces the bad free on the translated C) |
-| tinyxml2 10.1.0 | C++ | 2 | **TODO** — cir-merge succeeds (~23k lines) but the translated program segfaults; isolate whether this is a cir2c **translation** bug vs. a real fault |
-| jsoncpp | C++ | 2 | merge rejected — see [Experiment 3](Experiment-3-cir-merge-Supported-Subset) |
+| tinyxml2 10.1.0 | C++ | 2 | translated per TU, its test suite passes 517 of 517 with the same output as native; parses through both pipelines — see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA) |
+| jsoncpp | C++ | 4 | merges and parses with the models, needs the unsound `--no-call-conv-lowering` — see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA) |
+| Micro XRCE-DDS Agent v3.0.2 + Fast-CDR | C++ | 47 | parses through both pipelines, not verified — see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA) |
 | cpp-httplib | C++ | header-only | out of scope for multi-TU; full `httplib.h` currently exceeds cir2c (CIR x86_64 calling-convention lowering of a complex struct) |
 
 ## uriparser 0.9.5 — preparation notes (2026-10-27, not yet translated)

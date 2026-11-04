@@ -25,6 +25,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Experiment 4 — A Theta memory-safety soundness gap (theta#656)](Experiment-4-Theta-Memsafety-Soundness)
 - [Experiment 5 — Larger real-project corpus (in progress)](Experiment-5-Real-Project-Corpus)
 - [Experiment 6 — Operational models of the C++ standard library (PR #15)](Experiment-6-Operational-Models)
+- [Experiment 7 — A real multi-TU STL project through Theta's frontend (XCFA dumps, no verification)](Experiment-7-Multi-TU-STL-XCFA)
 
 ## Results & reference
 
@@ -43,3 +44,6 @@ fallback where Theta cannot yet handle the translated code.
 > **Status (2026-10-27):** rewritten to cover the multi-TU `cir-merge` pipeline.
 > Earlier single-file "inlined project" experiments were removed; items still to
 > run are marked **TODO** on the pages below and in the [Backlog](Backlog).
+
+> **Status (2026-11-05):** Micro XRCE-DDS Agent (47 C++ TUs) parses in Theta through both
+> multi-TU pipelines; see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA). Not verified yet.

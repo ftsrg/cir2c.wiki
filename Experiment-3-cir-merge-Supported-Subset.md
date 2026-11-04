@@ -40,3 +40,7 @@ subset to cover STL-heavy C++ like jsoncpp is future work (see
 
 > The textual C-level merge (`--merge c`) is **not** used in these experiments;
 > the semantic `cir-merge` is the method throughout.
+
+> **Update (2026-11-05).** `cold` is now classified, and with the models jsoncpp's four TUs merge.
+> The merge now takes unlowered CIR. The Agent's 47 TUs merge too: see
+> [Experiment 7](Experiment-7-Multi-TU-STL-XCFA).

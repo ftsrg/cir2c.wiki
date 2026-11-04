@@ -1,5 +1,10 @@
 # Experiment 6 — Operational models (OMs) of the C++ standard library
 
+> **Superseded (2026-11-05).** This page measures the first version of the models, commit
+> `872657b`. They have been rewritten since, and the failures in sections 4 and 5 no longer
+> describe them: see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA) and `OM_DESIGN.md`. The ESBMC
+> sweep below has not been repeated on the new models.
+
 [PR #15](https://github.com/ftsrg/cir2c/pull/15) adds `libcxx-om/c++/v1/`:
 small replacement headers for libc++. This page records how they plug into the
 pipeline, what they change in the CIR and the C output, and how large the

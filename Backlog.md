@@ -16,6 +16,7 @@ Next corpora and tasks for the multi-TU `cir-merge` pipeline.
   pick a different project.
 
 ### eProsima Micro XRCE-DDS Agent — larger C++ corpus
+- **Status:** parses, see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA).
 - Repo: https://github.com/eProsima/Micro-XRCE-DDS-Agent (C++).
 - Role: a larger **C++** corpus (multi-TU, no STL-avoidance) for cir-merge.
 - ⚠️ **"Without known CVEs" does not hold.** Two DoS CVEs are reported against
@@ -32,10 +33,7 @@ per-project notes above.
 - Re-run **uriparser 0.9.5** (CVE-2021-46141, invalid free, ~16 C TUs) through cir-merge +
   CPAchecker / Theta and record verdicts
   ([Experiment 5](Experiment-5-Real-Project-Corpus)).
-- Isolate the **tinyxml2** translated-program segfault (suspected cir2c
-  translation bug).
-- Extend cir-merge's supported subset toward STL-heavy C++ (jsoncpp: attribute
-  classification for `cold`; equivalent-`linkonce_odr` handling for divergent
-  `std::string operator+`).
+- Next steps after the frontend work: see
+  [Experiment 7](Experiment-7-Multi-TU-STL-XCFA#next).
 - Capture full machine witnesses for Experiments 1–2
   ([Witness Traces](Witness-Traces)).
