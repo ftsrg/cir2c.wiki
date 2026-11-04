@@ -70,6 +70,9 @@ needs sockets and a clock that have no body here.
 | LLVM MultiSource, C merge, failed | 4 | 4 (same count; `--merge c` is not used here) |
 | Integration, passed | 47 of 50 | 50 of 53 (3 new tests) |
 
+The LLVM SingleSource suite with the models has 17 mismatches, all of them tests that compare
+what they print to `cout` or `cerr`, which the models discard by design (see `OM_DESIGN.md`).
+
 `cir-merge` tests: 74 of 74, with 3 new ones. Theta: Linux, macOS and Windows tests pass;
 new `MultiTranslationUnitTest` 9 of 9.
 
@@ -82,8 +85,8 @@ Read by hand on the dumps, against the source:
   `microxrce_agent.cpp` says. Each call is followed by a branch on `__cir_exc_active`.
 - **Linkage (path 1).** On the 2-TU test, `static int counter` of each TU has its own cell:
   `bump` of one TU is `(deref 0 222) += 10`, of the other `(deref 0 152) += 1`, as in the
-  source. Their `bump` functions are `_ZL4bumpv__tu0` and `__tu1`. 284 internal names of the
-  Agent are renamed apart in this way. Exception state and external globals are shared.
+  source. Their `bump` functions are `_ZL4bumpv__tu0` and `__tu1`. 284 procedures of the Agent
+  are renamed apart in this way. Exception state and external globals are shared.
 - **Bit-level code.** `FramingIO::update_crc` has the expected zero extensions and `bvxor`.
 - **By-value classes.** `SeqNum` operators receive coerced `u16` arguments, written to
   temporaries and read back as the class.
@@ -157,7 +160,6 @@ Bugs found by running real code, all of which silently changed behaviour:
 | A `return` in a nested scope consumed the cleanups of the path that does not return | missing destructors |
 | A virtual call took the vtable from the first argument, a hidden result pointer when the function returns a class | crash |
 | `", const"` was removed from the whole input, also from string literals | wrong strings |
-| Stubs for body-less base destructors | lost the real one |
 
 Also: handlers for `cir.atomic.*` (to `__atomic_*`), `cir.is_fp_class`, `cir.modf`; indirect
 calls go through a function pointer variable, which Theta can dispatch on; guards of
