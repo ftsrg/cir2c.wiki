@@ -53,11 +53,10 @@ BMC proves Safe once no loop-free path of the current length is left. Heap 3 GB.
 |---|---|---|---|---|---|
 | per TU | one C file | **Safe**, 31 iterations, 680 s | **Unsafe** valid-deref, trace 24, 427 s | **Unsafe** valid-free, trace 30, 332 s | Unknown: leak trace of length 30, see below; 2,613 s |
 | cross-TU, path 1 | `tus.yml`: per-TU C (`--tu-part`), Theta's multi-TU frontend | **Safe**, 31 iterations, 774 s | **Unsafe** valid-deref, trace 24, 756 s | — | — |
-| cross-TU, path 2 | `cir-merge` → one lowering → cir2c, one C file | no verdict in 2,700 s (iteration 30); rerun pending | — | — | — |
+| cross-TU, path 2 | `cir-merge` → one lowering → cir2c, one C file | **Safe**, 31 iterations, 613 s (alone; 2,700 s timeout with three in parallel) | — | — | — |
 
 Times are wall clock with three or four runs in parallel on 8 cores. Path 2's C differs from the per-TU C only
-in symbol names and declaration order, and its XCFA is the same size, so the timeout is
-most likely MathSAT's variance on the last, hardest query.
+in symbol names and declaration order, and its XCFA is the same size.
 
 **The leak mutant.** BMC finds a path of length 30 to `__THETA_lost`, Theta's check that
 every allocation is freed at exit. That is valid-memcleanup, which is stronger than

@@ -25,7 +25,7 @@ Theta 8.9.4, BMC with `--block-encoding`, flat memory model, MathSAT eager.
 
 | Program | Form | Verdict | Ground truth (ASan) |
 |---|---|---|---|
-| tinyxml2 `StrPair::SetStr("")` | per TU / cross-TU path 1 | **Safe** (680 s / 774 s) | clean ✓ |
+| tinyxml2 `StrPair::SetStr("")` | per TU / cross-TU path 1 / path 2 | **Safe** (680 s / 774 s / 613 s) | clean ✓ |
 | same, reads `_start[1]` | per TU / cross-TU path 1 | **Unsafe** valid-deref, trace 24 | heap-buffer-overflow ✓ |
 | same, extra `delete[]` | per TU | **Unsafe** valid-free, trace 30 | double-free ✓ |
 | same, drops `_start` | per TU | Unknown (leak trace found; Theta does not claim memtrack) | leak ✓ |
