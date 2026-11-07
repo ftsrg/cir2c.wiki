@@ -17,6 +17,18 @@ success-result: BMC-Z3:new-true
 The trace ends at the second `sq->area()` in `main.cpp` — the virtual call on
 the freed `Square`.
 
+## Experiment 8 — Theta, tinyxml2 `StrPair::SetStr` mutants
+
+```
+setstr_oob0: (SafetyResult Unsafe Trace length: 24)  (Property valid-deref)
+  target setstr_oob0.c:11153:18   char t6328 = *ptr6327;   // _start[1] of new char[1]
+setstr_df0:  (SafetyResult Unsafe Trace length: 30)  (Property valid-free)
+  target setstr_df0.c:305:36      void operator_delete__(void* p0) { free(p0); }
+```
+
+The double free is reached the second time from `~StrPair` → `Reset()`. YAML excerpts
+are on the [experiment page](Experiment-8-Theta-Memsafety-tinyxml2#witnesses).
+
 ## Experiment 2 — CPAchecker, `mtu-oob` (heap OOB read)
 
 ```

@@ -26,6 +26,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Experiment 5 — Larger real-project corpus (in progress)](Experiment-5-Real-Project-Corpus)
 - [Experiment 6 — Operational models of the C++ standard library (PR #15)](Experiment-6-Operational-Models)
 - [Experiment 7 — A real multi-TU STL project through Theta's frontend (XCFA dumps, no verification)](Experiment-7-Multi-TU-STL-XCFA)
+- [Experiment 8 — Theta proves a memory-safety property of tinyxml2, per TU and cross-TU](Experiment-8-Theta-Memsafety-tinyxml2)
 
 ## Results & reference
 
@@ -47,3 +48,7 @@ fallback where Theta cannot yet handle the translated code.
 
 > **Status (2026-11-05):** Micro XRCE-DDS Agent (47 C++ TUs) parses in Theta through both
 > multi-TU pipelines; see [Experiment 7](Experiment-7-Multi-TU-STL-XCFA). Not verified yet.
+
+> **Status (2026-11-07):** first non-vacuous Theta verdict on a sample project:
+> tinyxml2's `StrPair::SetStr` is Safe per TU and cross-TU, and its mutants are Unsafe;
+> see [Experiment 8](Experiment-8-Theta-Memsafety-tinyxml2).

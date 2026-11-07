@@ -19,6 +19,19 @@ Non-virtual buffer variants (`ok-nv`, `oob-nv`) currently trip Theta's BMC
 (timeout; Z3 back-transform `array-ext` unsupported) — tool failures, not
 soundness results; not chased.
 
+## Verified on a sample project (Experiment 8)
+
+Theta 8.9.4, BMC with `--block-encoding`, flat memory model, MathSAT eager.
+
+| Program | Form | Verdict | Ground truth (ASan) |
+|---|---|---|---|
+| tinyxml2 `StrPair::SetStr("")` | per TU / cross-TU path 1 | **Safe** (680 s / 774 s) | clean ✓ |
+| same, reads `_start[1]` | per TU / cross-TU path 1 | **Unsafe** valid-deref, trace 24 | heap-buffer-overflow ✓ |
+| same, extra `delete[]` | per TU | **Unsafe** valid-free, trace 30 | double-free ✓ |
+| same, drops `_start` | per TU | Unknown (leak trace found; Theta does not claim memtrack) | leak ✓ |
+
+See [Experiment 8](Experiment-8-Theta-Memsafety-tinyxml2).
+
 ## Frontend only, not verified
 
 | # | Program | Lang / TUs | Result |

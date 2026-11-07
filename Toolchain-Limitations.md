@@ -32,6 +32,14 @@ cases named; *inherited* = reported by earlier runs, plausible, not re-checked.
   refused. *(observed)*
 - Floats in the bytes memory model need `--separate-float-cells`. *(observed)*
 
+## Theta, memsafety (8.9.4)
+
+- Proofs over the heap need BMC with `--block-encoding`; CEGAR (EXPL, PRED), CHC and
+  k-induction gave no verdict. Details in [Experiment 8](Experiment-8-Theta-Memsafety-tinyxml2#limits). *(observed)*
+- Witnesses from the multi-TU frontend name `tus.yml` instead of the TU's C file. *(observed)*
+- `--backend BOUNDED` without `--no-induction` runs k-induction on legacy Z3, which hangs. *(observed)*
+- A leak is reported Unknown under valid-memsafety: the check is memcleanup. *(by design)*
+
 ## Theta (8.4.0, svcomp)
 
 - **Soundness gap**: a constant-offset heap-OOB **read** is reported Safe
