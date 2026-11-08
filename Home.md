@@ -36,6 +36,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Toolchain Setup](Toolchain-Setup)
 - [Toolchain Limitations](Toolchain-Limitations)
 - [Backlog](Backlog)
+- [Future work: contract-based library verification](Future-Work-Contract-Based-Library-Verification)
 
 ## Links
 

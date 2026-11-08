@@ -37,3 +37,9 @@ per-project notes above.
   [Experiment 7](Experiment-7-Multi-TU-STL-XCFA#next).
 - Capture full machine witnesses for Experiments 1–2
   ([Witness Traces](Witness-Traces)).
+
+## Future work
+
+- [Contract-based library verification](Future-Work-Contract-Based-Library-Verification): verify a
+  library procedure by procedure with inferred contracts and class invariants, instead of a
+  generated most general client. Design only (2026-11-08).
