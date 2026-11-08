@@ -27,6 +27,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Experiment 6 — Operational models of the C++ standard library (PR #15)](Experiment-6-Operational-Models)
 - [Experiment 7 — A real multi-TU STL project through Theta's frontend (XCFA dumps, no verification)](Experiment-7-Multi-TU-STL-XCFA)
 - [Experiment 8 — Theta proves a memory-safety property of tinyxml2, per TU and cross-TU](Experiment-8-Theta-Memsafety-tinyxml2)
+- [Experiment 9 — Theta CEGAR with explicit values, without inlining (tinyxml2, Micro XRCE-DDS Agent)](Experiment-9-Theta-CEGAR-Explicit-No-Inlining)
 
 ## Results & reference
 
@@ -52,3 +53,8 @@ fallback where Theta cannot yet handle the translated code.
 > **Status (2026-11-07):** first non-vacuous Theta verdict on a sample project:
 > tinyxml2's `StrPair::SetStr` is Safe per TU and cross-TU, and its mutants are Unsafe;
 > see [Experiment 8](Experiment-8-Theta-Memsafety-tinyxml2).
+
+> **Status (2026-11-08):** explicit-value CEGAR without inlining reproduces the tinyxml2 verdicts
+> in seconds and exports function-entry invariants. The Micro XRCE-DDS Agent harness has no verdict yet.
+> Its false alarms led to four Theta bugs, fixed on theta#648 (two of them gave wrong verdicts);
+> see [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining).

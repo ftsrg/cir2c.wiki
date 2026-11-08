@@ -46,6 +46,8 @@ theta-xcfa-cli --input-type C --input <file> --property valid-memsafety.prp --ar
 ```
 
 BMC proves Safe once no loop-free path of the current length is left. Heap 3 GB.
+The XCFA is inlined from `main` (`procedures: 1`): the monolithic BMC encoding needs one
+procedure. For the non-inlined XCFA, see CEGAR in [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining).
 
 ## Results
 

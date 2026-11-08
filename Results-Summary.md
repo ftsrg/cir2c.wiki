@@ -32,6 +32,14 @@ Theta 8.9.4, BMC with `--block-encoding`, flat memory model, MathSAT eager.
 
 See [Experiment 8](Experiment-8-Theta-Memsafety-tinyxml2).
 
+The same verdicts come from CEGAR with explicit values on the non-inlined XCFA
+(`--domain EXPL --no-inlining --deref-to-array --memory-init ZERO`):
+- Safe in 9–13 s, per TU and in both cross-TU forms;
+- Unsafe valid-deref (trace 48) and valid-free (trace 71) in 30–36 s.
+
+The Safe proof exports per-function entry invariants. The Micro XRCE-DDS Agent harness has no verdict yet.
+See [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining).
+
 ## Frontend only, not verified
 
 | # | Program | Lang / TUs | Result |
