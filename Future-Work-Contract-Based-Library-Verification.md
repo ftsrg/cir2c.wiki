@@ -129,5 +129,5 @@ the Agent's own packet handling. At the library API it is unguarded.
 ## Relation to current work
 
 Until this exists, the most general client is the only way to verify a library in Theta without a
-hand-written harness. DSS (`--backend DSS`) is being tried on the programs that have no verdict yet.
-It works within one procedure, so it needs inlining and still needs a `main`.
+hand-written harness. DSS (`--backend DSS`) was tried on the programs that have no verdict and converged on none, not even
+the toy library; see [Experiment 10](Experiment-10-Theta-Library-Mode-Agent).

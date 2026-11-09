@@ -29,6 +29,25 @@ setstr_df0:  (SafetyResult Unsafe Trace length: 30)  (Property valid-free)
 The double free is reached the second time from `~StrPair` → `Reset()`. YAML excerpts
 are on the [experiment page](Experiment-8-Theta-Memsafety-tinyxml2#witnesses).
 
+## Experiment 10 — Micro XRCE-DDS Agent `InputMessage::get_raw_header` (ASan, not Theta)
+
+Theta gave no verdict. This is the native ground truth for the library-API bug: a 4-byte message
+with `session_id = 1` (< 128), then `get_raw_header` copies 8 bytes from the 4-byte `buf_`.
+
+```
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 8 at 0x7b59be7e0010 thread T0
+    #0 in eprosima::uxr::InputMessage::get_raw_header(std::array<unsigned char, 8ul>&) InputMessage.hpp:214
+    #1 in main h/cwe125.cpp:8
+0x7b59be7e0014 is located 0 bytes after 4-byte region [0x7b59be7e0010,0x7b59be7e0014)
+allocated by thread T0 here:
+    #0 in operator new[](unsigned long)
+    #1 in eprosima::uxr::InputMessage::InputMessage(unsigned char*, unsigned long) InputMessage.hpp:34
+```
+
+Client (`mtu/cwe/ag/h/cwe125.cpp`): `uint8_t raw[4] = {1,0,0,0}; InputMessage msg(raw, 4);
+std::array<uint8_t, 8> h; msg.get_raw_header(h);`
+
 ## Experiment 2 — CPAchecker, `mtu-oob` (heap OOB read)
 
 ```

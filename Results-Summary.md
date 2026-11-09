@@ -40,6 +40,17 @@ The same verdicts come from CEGAR with explicit values on the non-inlined XCFA
 The Safe proof exports per-function entry invariants. The Micro XRCE-DDS Agent harness has no verdict yet.
 See [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining).
 
+## Library verification of the Agent (Experiment 10)
+
+No Theta verdict on the Micro XRCE-DDS Agent, as a library (generated most general client) or with
+harnesses, using explicit-value CEGAR, DSS or k-induction. A real internal bug in the library API,
+`InputMessage::get_raw_header` reading 8 bytes of a shorter message, is confirmed natively by ASan,
+but Theta did not find it. The blocker is byte-level memory: no solver interpolates bitvector
+arrays, and the monolithic formulas exhaust the heap. The first library proof is on a toy library
+(predicate abstraction, integer arithmetic). Two Theta wrong verdicts were found and fixed on the
+way (bump allocator wraparound, static COI). See
+[Experiment 10](Experiment-10-Theta-Library-Mode-Agent).
+
 ## Frontend only, not verified
 
 | # | Program | Lang / TUs | Result |

@@ -28,6 +28,7 @@ fallback where Theta cannot yet handle the translated code.
 - [Experiment 7 — A real multi-TU STL project through Theta's frontend (XCFA dumps, no verification)](Experiment-7-Multi-TU-STL-XCFA)
 - [Experiment 8 — Theta proves a memory-safety property of tinyxml2, per TU and cross-TU](Experiment-8-Theta-Memsafety-tinyxml2)
 - [Experiment 9 — Theta CEGAR with explicit values, without inlining (tinyxml2, Micro XRCE-DDS Agent)](Experiment-9-Theta-CEGAR-Explicit-No-Inlining)
+- [Experiment 10 — Library verification of the Micro XRCE-DDS Agent (library mode, DSS, k-induction)](Experiment-10-Theta-Library-Mode-Agent)
 
 ## Results & reference
 
@@ -59,3 +60,10 @@ fallback where Theta cannot yet handle the translated code.
 > in seconds and exports function-entry invariants. The Micro XRCE-DDS Agent harness has no verdict yet.
 > Its false alarms led to four Theta bugs, fixed on theta#648 (two of them gave wrong verdicts);
 > see [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining).
+
+> **Status (2026-11-09):** library verification of the Agent: no Theta verdict, as a library
+> (generated most general client) or with harnesses, using explicit-value CEGAR, DSS or k-induction.
+> A real `get_raw_header` over-read in the library API is ASan-confirmed. The first library proof
+> exists for a toy library. Two Theta wrong verdicts were fixed on the way; see
+> [Experiment 10](Experiment-10-Theta-Library-Mode-Agent) and the
+> [contract-based future work](Future-Work-Contract-Based-Library-Verification).
