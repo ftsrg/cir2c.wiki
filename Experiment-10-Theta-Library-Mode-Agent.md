@@ -3,8 +3,9 @@
 **Status (2026-11-09):** no Theta verdict on the Agent. A real internal memory bug in the library
 API (`InputMessage::get_raw_header`) was found by analysis and confirmed natively with ASan; Theta
 did not find it. A first library *proof* exists only for a toy library. Several Theta defects were
-found and fixed on the way, two of which gave wrong verdicts. Theta changes are uncommitted on
-`multi-tu-verification` (theta#648).
+found and fixed on the way, two of which gave wrong verdicts. The fixes and library mode are on
+Theta's `multi-tu-verification` (theta#648). The static COI fix is a placeholder on a side branch
+(theta#802).
 
 ## Goal
 
@@ -82,17 +83,31 @@ unguarded.
   - On the toy library BMC reaches bound 7–8 in 600 s, too short for the bug path.
   - Bitwuzla 0.9.1 answered "unknown" at the first check.
 
-## Theta defects found and fixed (uncommitted, theta#648)
+## Theta defects found and fixed
+
+Pushed to `multi-tu-verification` (theta#648), each with a test, unless noted. `fixtureTest`: 561
+of 561 pass.
 
 | Defect | Effect | Fix |
 |---|---|---|
-| Bump allocator unbounded under integer arithmetic | **wrong verdict**: `malloc(2^64-8)` succeeded and the next block wrapped onto a live object (safe toy → Unsafe) | `AllocationUtils.bumpAllocate`: assume the counter stays below `2^ptrwidth` |
-| Static COI ran before the memory-safety checks were added | **wrong verdict**: `p=malloc(4); free(p);` → Unsafe; unused OOB/UAF reads dropped | `StaticCoiPass` moved after `MemsafetyPass`/`OverflowDetectionPass` |
-| Static COI did not finish on the Agent (> 25 min) | — | relevant variables computed once by a backward worklist: seconds; removes 1 of 37,670 labels, as the checks read almost every variable |
+| Bump allocator unbounded under integer arithmetic | **wrong verdict**: `malloc(2^64-8)` succeeded and the next block wrapped onto a live object (safe toy → Unsafe) | `AllocationUtils.bumpAllocate`: assume the counter stays below `2^ptrwidth` (823aa052c6; guarded by `XcfaCliLibraryTest`) |
+| Static COI ran before the memory-safety checks were added | **wrong verdict**: `p=malloc(4); free(p);` → Unsafe; unused OOB/UAF reads dropped | placeholder, not merged: `StaticCoiPass` moved after `MemsafetyPass`/`OverflowDetectionPass` (branch `static-coi-after-checks`, theta#802) |
+| Static COI did not finish on the Agent (> 25 min) | — | same branch: relevant variables computed once by a backward worklist: seconds; removes 1 of 37,670 labels, as the checks read almost every variable |
 | `ExplStmtTransFunc`: solver flag stuck after one failed enumeration | spurious alarms | reset after fallback (unit test) |
-| `ExplStmtTransFunc`: joint enumeration of the rest of an edge dropped a uniquely pinned slot witness | spurious alarm in `FastBuffer_iterator::operator++(int)` | enumerate the failing statement alone, then continue (unit test) |
-| SMTInterpol back-translation: flattened `+`/`*`, `@diff` UF | exceptions | n-ary ADD/MUL; register the UF in the symbol table |
-| DSS: raw dereferences; legacy Z3 hard-coded | crash; "theory not supported by interpolation" | `DereferenceToArrayPass` before decomposition; `--dss-solver` option |
+| `ExplStmtTransFunc`: joint enumeration of the rest of an edge dropped a uniquely pinned slot witness | spurious alarm in `FastBuffer_iterator::operator++(int)` | enumerate the failing statement alone, then continue (unit test; 70c438cf4b, with the row above) |
+| SMTInterpol back-translation: flattened `+`/`*`, `@diff` UF | exceptions | n-ary ADD/MUL; register the UF in the symbol table (03898f77b6) |
+| DSS: raw dereferences; legacy Z3 hard-coded | crash; "theory not supported by interpolation" | `DereferenceToArrayPass` before decomposition; `--dss-solver` option (0988fc7377); non-convergence: theta#806 |
+
+| CHC backend: raw dereferences in the monolithic encoding | crash ("Incomplete dereferences") | `DereferenceToArrayPass` before encoding (b3ed347de4) |
+| Library-mode witness named the library input, with line numbers of the generated client | invalid witness | the witness names the generated client, written to the result folder (9b201967ea, with `--library`) |
+
+Open Theta issues from this experiment: static COI (#802), BMC proof when no longer path exists
+(#803, branch `bmc-no-longer-path`), Bitwuzla `unknown` (#804), BMC formula exhausts the heap (#805),
+DSS non-convergence (#806), Newton `_wp_` predicates (#807).
+
+cir2c defect found on the way: a defaulted `std::array` member (`std::array<uint8_t,4> h{}`) was
+initialized by a 1-byte `memcpy`, leaving the other bytes as found. Fixed on cir2c
+`multi-tu-verification` (67a3b3e) and merged into `operational-models`, with an integration test.
 
 ## Side questions
 
