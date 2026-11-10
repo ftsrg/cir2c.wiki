@@ -114,6 +114,9 @@ initialized by a 1-byte `memcpy`, leaving the other bytes as found. Fixed on cir
 - **Clang sanitizers in ClangIR?** No. ASan is an LLVM pass, so its instrumentation appears only
   after lowering. UBSan checks are not implemented by CIRGen, which silently drops the flags. Theta
   cannot pick up sanitizer exits from CIR.
+- **Contracts from the toy proof:** the Safe toy proof yields per-procedure contracts, including
+  the class invariant `len <= cells(data)`. See
+  [Function contracts from Safe proofs](Function-Contracts-from-Safe-Proofs).
 - **Contract-based modular verification** (no client at all): designed, not implemented. See
   [Future work: contract-based library verification](Future-Work-Contract-Based-Library-Verification).
 

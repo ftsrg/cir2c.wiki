@@ -46,6 +46,9 @@ The XCFA has 8 procedures. The traces are longer than BMC's (24 and 30 steps), s
 
 ### Function-entry invariants of the Safe proof
 
+For contracts over memory from a predicate-abstraction proof, see
+[Function contracts from Safe proofs](Function-Contracts-from-Safe-Proofs).
+
 With `--function-entry-invariants`, a Safe CEGAR result writes `function-entry-invariants.yml`.
 For each procedure it takes the proof states at the entry location, after the arguments are bound,
 and projects them to the function's input parameters and the C globals. Dropping a conjunct only

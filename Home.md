@@ -34,6 +34,7 @@ fallback where Theta cannot yet handle the translated code.
 
 - [Results Summary](Results-Summary)
 - [Witness Traces](Witness-Traces)
+- [Function contracts from Safe proofs](Function-Contracts-from-Safe-Proofs)
 - [Toolchain Setup](Toolchain-Setup)
 - [Toolchain Limitations](Toolchain-Limitations)
 - [Backlog](Backlog)
@@ -67,3 +68,7 @@ fallback where Theta cannot yet handle the translated code.
 > exists for a toy library. Two Theta wrong verdicts were fixed on the way; see
 > [Experiment 10](Experiment-10-Theta-Library-Mode-Agent) and the
 > [contract-based future work](Future-Work-Contract-Based-Library-Verification).
+
+> **Status (2026-11-10):** a Safe library proof gives per-procedure contracts. On the toy library,
+> the contract of `get` contains the class invariant `len <= cells(data)`; see
+> [Function contracts from Safe proofs](Function-Contracts-from-Safe-Proofs).
