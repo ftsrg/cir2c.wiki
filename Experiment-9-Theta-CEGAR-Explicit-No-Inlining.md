@@ -52,8 +52,9 @@ For contracts over memory from a predicate-abstraction proof, see
 With `--function-entry-invariants`, a Safe CEGAR result writes `function-entry-invariants.yml`.
 For each procedure it takes the proof states at the entry location, after the arguments are bound,
 and projects them to the function's input parameters and the C globals. Dropping a conjunct only
-weakens a state, so the join is still an invariant of the entry. Theta's own ghost globals
-(memory arrays, pointer sizes) are dropped. Excerpt for `setstr0`. Most invariants are
+weakens a state, so the join is still an invariant of the entry. (Since 2026-11-10, the memory and
+ghost arrays are kept and the other variables are eliminated by quantifier elimination; on these
+explicit-value proofs the output is unchanged.) Excerpt for `setstr0`. Most invariants are
 rewritten here, with C parameter names and hex constants; Theta writes SMT terms over the
 translated names, e.g. `(= tinyxml2__StrPair__SetStr::v40 #b0…01000000001000)`:
 

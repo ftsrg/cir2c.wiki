@@ -3,10 +3,12 @@
 **Status (2026-11-10):** a Safe CEGAR proof of a library under its most general client gives, per
 procedure, a contract over the parameters and the memory they reach. On the toy library of
 [Experiment 10](Experiment-10-Theta-Library-Mode-Agent), the contract of `Buf::get` contains the
-class invariant that makes it safe: `len` is at most the allocated size of `data`. Theta's built-in
-export (`--function-entry-invariants`) drops these conjuncts. They are recovered from the same proof
-states by an offline projection (`mtu/verify/contract.py`, z3 quantifier elimination). No contract
-exists for the Agent, which has no Safe proof.
+class invariant that makes it safe: `len` is at most the allocated size of `data`. Theta's
+`--function-entry-invariants` computes these contracts with Z3 quantifier elimination since a change
+of 2026-11-10 (uncommitted in the Theta working tree, test `XcfaCliFunctionEntryInvariantsTest`).
+Before that change it dropped these conjuncts. An offline projection of the same proof states
+(`mtu/verify/contract.py`) gives the same contracts. No contract exists for the Agent, which has no
+Safe proof.
 
 ## What a contract is here
 
@@ -25,11 +27,20 @@ The proof is Safe, so every state in which a client calls P satisfies the join. 
 join a sound precondition for this client. It is not the weakest precondition of P: it describes
 what the client does, not what P needs.
 
-Theta's `--function-entry-invariants` (`FunctionEntryInvariants.kt`) performs steps 1 and 3. For
-step 2, it keeps only the conjuncts whose variables are all parameters or C globals. A conjunct
-such as `len <= a2 && a2 < extent(data)`, where `a2` is the client's local, is dropped instead of
-being projected. Dropping a conjunct is sound, but it loses every fact that the client and memory
-connect.
+Theta's `--function-entry-invariants` (`FunctionEntryInvariants.kt`) performs all three steps:
+
+- Kept: the parameters, the C globals, and the memory and ghost arrays (arrays that are no
+  procedure's local).
+- A caller's variable that the state fixes to the same address as a parameter is replaced by the
+  parameter, so `(read mem main::__theta_obj_Buf*)` becomes `(read mem this)`.
+- Reads over kept terms become free names during elimination; reads through eliminated variables
+  become fresh eliminated values. Then Z3 `qe2` and `ctx-solver-simplify` run, each limited to 20 s.
+- If Z3 fails or times out, the export falls back to the conjuncts over kept variables.
+
+Up to the change of 2026-11-10, step 2 kept only the conjuncts whose variables were all parameters or
+C globals. A conjunct such as `len <= a2 && a2 < extent(data)`, where `a2` is the client's local,
+was dropped instead of projected. Dropping a conjunct is sound, but it loses every fact that the
+client and memory connect.
 
 ## Example: the toy library
 
@@ -88,7 +99,7 @@ Ghost arrays in the flat model: `size(p)` (`__theta_ptr_size`) and `extent(p)`
 both to `n + 1`. A `struct Buf` has two cells, so it has size 3. `heap(p)` (`__theta_obj_heap`) is
 non-zero for heap blocks. The client's single `Buf` object is at address 4099.
 
-### Theta's built-in output (`function-entry-invariants.yml`)
+### Theta's output before the change (`function-entry-invariants.yml`, jar `theta-9b2019`)
 
 ```yaml
 - function: 'Buf__Buf'
@@ -106,6 +117,27 @@ non-zero for heap blocks. The client's single `Buf` object is at address 4099.
 ```
 
 Each contract says only that `this` is the client's object.
+
+### Theta's output after the change (jar `mtu/lib/jar/theta-fecontract.jar`, `out/fc_toy_safe_qe`)
+
+The destructor's contract, 10 of its 12 conjuncts (`mem` is `__arrays_Int_Int_Int`):
+
+```
+(and (= 3 (read __theta_obj_extent 4099))  (= 3 (read __theta_ptr_size 4099))  (= Buf___Buf::this 4099)
+     (>= (read (read mem 0) this) 0)                                  ; data >= 0
+     (not (= (read (read mem 0) 4099) this))                          ; data != this
+     (not (= (read __theta_obj_heap (read (read mem 0) this)) 0))     ; data is a heap block
+     (not (<= (read __theta_obj_extent (read (read mem 0) this)) 0))
+     (<= (read (read mem 0) (+ this 1)) 18446744073709551615)          ; len < 2^64
+     (not (<= 18446744073709551617 (+ (read (read mem 0) (+ this 1)) (read (read mem 0) this))))
+     (not (>= (read (read mem 0) (+ this 1))
+              (read __theta_obj_extent (read (read mem 0) this)))))   ; len < extent(data)
+```
+
+`Buf__get` has two disjuncts, and each contains these conjuncts and `i >= 0`. `Buf__Buf` gives
+`src != 0`, `n >= 0` and `n <= 0 || n <= size(src)`. The verdict and the run time (18 s) are
+unchanged. On the tinyxml2 harness proofs (explicit values, bitvectors), the output is identical to
+the old one, and the verdicts stay Safe.
 
 ### One proof state at the entry of `Buf__get` (8 of its 32 conjuncts)
 
@@ -128,7 +160,7 @@ The fact that matters relates the field `len` to the allocation of `data` throug
 local `a2`, the `n` that the client passed to the constructor: `len <= a2 < extent(data)`. Every
 conjunct that mentions `a2` or the memory array is dropped by the built-in export.
 
-### Projected contracts
+### Offline projection (cross-check)
 
 ```sh
 cd mtu/verify/out/fc_toy_safe_arg     # needs python3 with z3-solver (tested with 5.3.3)
@@ -172,8 +204,10 @@ length 30). It has no contract.
   Facts such as `this == 4099` and `i >= 0` come from the generated client. A minimal
   precondition would need the weakest precondition of P's safety; see
   [contract-based future work](Future-Work-Contract-Based-Library-Verification).
-- **The projection is outside Theta.** `FunctionEntryInvariants.kt` would need to name
-  parameter-reachable memory reads, quantify the rest and call QE. That change is not done.
+- **The Theta change is not committed.** It is in the working tree of `theta/` on
+  `multi-tu-verification`, with the test and its resources under
+  `xcfa-cli/src/test/resources/c/function-entry-invariants/`.
+- **No C expression yet.** `c_expression` is printed only for invariants without memory reads.
 - **Concrete harnesses give point contracts.** The tinyxml2 harness proofs of
   [Experiment 9](Experiment-9-Theta-CEGAR-Explicit-No-Inlining) use explicit values with fixed
   inputs. There, the contracts are value assignments, for example `this == 0x1008 && str == 0x1002`.
