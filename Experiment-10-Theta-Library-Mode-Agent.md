@@ -7,6 +7,10 @@ found and fixed on the way, two of which gave wrong verdicts. The fixes and libr
 Theta's `multi-tu-verification` (theta#648). The static COI fix is a placeholder on a side branch
 (theta#802).
 
+**Update (2026-11-11):** the concrete `cwe125` harness still has no verdict, after CEGAR, BMC and OC.
+Every attempt hit the size of the model. See
+[what was tried](#concrete-harness-cwe125-what-was-tried-2026-11-09-to-2026-11-11).
+
 ## Goal
 
 Verify the Agent's message-parsing cluster (`InputMessage` + Fast-CDR `Cdr`/`FastBuffer` +
@@ -82,6 +86,56 @@ unguarded.
     35–55 full GCs, while the Bitwuzla processes stayed idle.
   - On the toy library BMC reaches bound 7–8 in 600 s, too short for the bug path.
   - Bitwuzla 0.9.1 answered "unknown" at the first check.
+
+## Concrete harness `cwe125`: what was tried (2026-11-09 to 2026-11-11)
+
+**Do not rerun any of these without first shrinking the model.** Each one hits a size wall that
+reruns, larger heaps or other solvers do not remove.
+
+**Input.** The harness is `mtu/cwe/ag/h/cwe125.cpp`: a 4-byte message `{1,0,0,0}`, then
+`get_raw_header` into a `std::array<uint8_t,8>`. It is linked with the Agent's 8 parsing TUs:
+`InputMessage`, `MessageHeader`, `SubMessageHeader`, Fast-CDR `Cdr`, `FastBuffer` and 3 exceptions.
+- It uses the **operational models** (`libcxx-om`), not raw libc++.
+- Built with cir-merge (path 2) and call-conv lowering. The merged C, `mtu/cwe/ag/p2/cwe125/nosi.c`,
+  has 22,897 lines.
+- Common options: `--memory-model bytes --arithmetic bitvector --memory-init ZERO`.
+- Correct verdict: Unsafe valid-deref, ending in the 8-byte `memcpy`.
+
+**The size of the model.**
+- Inlined, it is 7,640 locations and 10,027 edges.
+- `main`'s initialization edge alone has 541 constant assignments, 422 of them ghost-array literals
+  (`__theta_ptr_size`, `__theta_obj_extent`, up to about 180 bv129 entries each).
+- Abstract counterexamples are 5,200–5,300 steps long.
+- The bv129 ghost memory has 4× as many writes as the byte memory.
+
+| Approach | Configuration | What stopped it |
+|---|---|---|
+| CEGAR, predicates | `--no-inlining`, PRED_CART, BW_BIN_ITP, MathSAT; full memsafety | iterations 1–4: every cex (5,247 steps) ends at `__THETA_lost` (memtrack); iteration 4 trace check > 15 min |
+| CEGAR, predicates | the same with the abstraction solver MathSAT or Z3:new | iteration 1 hangs in the first abstraction check. Cause: the init edge. Z3's `SimpleSolver` gives unknown after 120 s; with the presolve tactics (`Z3:new-presolve`) it is sat in 0.0 s |
+| — | a `.prp` named `valid-deref.prp` | **invalid "Safe"**: Theta picks the property by file name and falls back to no memsafety checks. Theta cannot check valid-deref alone |
+| CEGAR, EXPL_PRED_STMT | ALLVARS, maxenum 1, Z3:new-presolve / MathSAT | ARG of 5,288 nodes; MathSAT "can't build ie-local interpolant" |
+| the same | refinement solver Z3:new-presolve (Horn) | ALLVARS: "Precision did NOT change", loops. `--initprec EMPTY`: Horn interpolation returns nothing in iteration 2 |
+| CEGAR, EXPL | maxenum 1, UNSAT_CORE | cex 5,232 steps on an exception path; crash "refutation with empty set of variables" (the core has only memory terms) |
+| CEGAR, `--deref-to-array` | EXPL_PRED_STMT EMPTY, or PRED_CART; Z3 / MathSAT / cvc5 | 30 min (EXPL_PRED) and 4 h (PRED_CART) timeouts in the iteration 3 trace check; cexs end at `__THETA_lost` on the exception path |
+| CEGAR, initial precision `__cir_exc_active == 0` | PRED_CART ± `--deref-to-array`, BenchCloud | stopped without a verdict |
+| BMC | inlined, `--force-unroll 5`, block encoding, MathSAT via JavaSMT / SMT-LIB, BenchCloud 128 GB, 4 h | JavaSMT: BMC iteration 9, 97.6 GB; SMT-LIB: still in iteration 1 |
+| OC (`--ptr-size-in-memory`, unroll 5) | as pushed | about 3.0e9 rf candidates (bv129 ghosts 2.2e9, bytes 0.8e9): OOM at 7, 24, 30 and 99 GB |
+| OC + forward value analysis (uncommitted) | IDL / propagator, BenchCloud 128 GB, 4 h | 68,844 events, **1.59M rf candidates**, built in 3 min. IDL: the closed-po encoding was O(N²) (2.4e9 clock constraints), now direct edges only; timed out anyway. Propagator: dense N×N matrix |
+| OC, IDL FR (from-read) constraints | counted with a debug jar | **2.14e10 clauses** after dropping those implied by program order. bv129 ghosts: 46,466 writes × 1.4M rfs → 2.12e10. A syntactic guard-exclusivity filter removes none |
+
+Not applicable: Dartagnan has no out-of-bounds checks; EXPL CEGAR, DSS and k-induction are in the
+table above.
+
+**What to shrink first, before any rerun:**
+1. **Ghost traffic of `--ptr-size-in-memory`.** Write the bv129 ghost only for stores that can hold
+   a pointer, not for every byte. This dominates the init edge, the OC candidates and the FR count.
+2. **The exception paths.** Most CEGAR cexs end at `__THETA_lost` through
+   `__cir_exc_active != 0`. Slice them away or keep them out from the start.
+3. **The code.** Slice the 8 TUs down to what the constructor and `get_raw_header` reach.
+
+The Theta changes from this round are not committed (on `multi-tu-verification`): OC forward values,
+IDL po edges, FR enumeration. The multi-threaded part is written up for another agent in
+`/data/shared/handoff/oc-forward-values-multithreaded.md`.
 
 ## Theta defects found and fixed
 
