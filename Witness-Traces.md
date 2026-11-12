@@ -29,10 +29,42 @@ setstr_df0:  (SafetyResult Unsafe Trace length: 30)  (Property valid-free)
 The double free is reached the second time from `~StrPair` → `Reset()`. YAML excerpts
 are on the [experiment page](Experiment-8-Theta-Memsafety-tinyxml2#witnesses).
 
-## Experiment 10 — Micro XRCE-DDS Agent `InputMessage::get_raw_header` (ASan, not Theta)
+## Experiment 10 — Micro XRCE-DDS Agent `InputMessage::get_raw_header`
 
-Theta gave no verdict. This is the native ground truth for the library-API bug: a 4-byte message
-with `session_id = 1` (< 128), then `get_raw_header` copies 8 bytes from the 4-byte `buf_`.
+### Theta (2026-11-12)
+
+BMC on the `cwe125` harness (`mtu/cwe/ag/p2/cwe125/nosi.c`, configuration on the
+[experiment page](Experiment-10-Theta-Library-Mode-Agent#verdict-on-cwe125-2026-11-12)):
+`false(valid-deref)`. The violation witness:
+
+```yaml
+content:
+  - segment:
+    - waypoint:
+        type: 'target'
+        location:
+          file_name: 'cwe125_nosi.c'
+          line: 22829
+          column: 22
+        action: 'follow'
+```
+
+Line 22829 is `void* r10571 = memcpy(r10568, t10569, c10570);` with `c10570 = 8`. The end of the
+concrete trace, in `eprosima__uxr__InputMessage__get_raw_header`:
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `t10564` | `1` | the session-id byte |
+| `c10566` | `1` | `128 > session_id`: the 8-byte branch |
+| `t10569` | `0xBB000000` | `buf_`, the start of its segment |
+| `__theta_ptr_size[0xBB000000]` | `5` | size + 1: a 4-byte object |
+
+The trace then fails the source check of the `memcpy`: offsets 4 to 7 are past the object.
+
+### ASan (native ground truth)
+
+A 4-byte message with `session_id = 1` (< 128), then `get_raw_header` copies 8 bytes from the
+4-byte `buf_`.
 
 ```
 ERROR: AddressSanitizer: heap-buffer-overflow

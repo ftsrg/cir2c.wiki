@@ -11,6 +11,10 @@ Theta's `multi-tu-verification` (theta#648). The static COI fix is a placeholder
 Every attempt hit the size of the model. See
 [what was tried](#concrete-harness-cwe125-what-was-tried-2026-11-09-to-2026-11-11).
 
+**Update (2026-11-12): Theta verifies the bug.** On the `cwe125` harness, BMC answers **Unsafe
+valid-deref** with a concrete counterexample that ends in the 8-byte `memcpy` of `get_raw_header`,
+reading `buf_` of a 4-byte object. See [the verdict](#verdict-on-cwe125-2026-11-12).
+
 ## Goal
 
 Verify the Agent's message-parsing cluster (`InputMessage` + Fast-CDR `Cdr`/`FastBuffer` +
@@ -44,6 +48,7 @@ the server loop, sessions and the processor are out of scope.
 | Toy library | EXPL | bug found in 12 s; no proof (the allocation counter grows) |
 | Agent API ctor+`get_raw_header`+dtor, `max_buffer` 4 | EXPL, bytes | no verdict: abstract alarms (fixed below), then OOM / timeout |
 | Agent concrete harness `cwe125` (4-byte message) | EXPL, bytes, no inlining | no verdict: first ARG not complete after 35 min |
+| Agent concrete harness `cwe125` | BMC, bytes, segments, block encoding, the `memcpy` line checked | **Unsafe valid-deref**, counterexample ends in the 8-byte `memcpy` ([verdict](#verdict-on-cwe125-2026-11-12)) |
 | Agent harnesses and CWE grid, small libraries t2/t3, toy | DSS | no verdict on any (timeouts) |
 | Agent `cwe125` harness | k-induction (`BOUNDED --no-interpolation`), inlined, ± `--block-encoding` | no verdict: Theta runs out of heap building the formula |
 | Toy library, t2, t3 (unbounded buffer) | k-induction, MathSAT, ± `--block-encoding` | no verdict (bound 3–8 in 600 s) |
@@ -136,6 +141,46 @@ table above.
 The Theta changes from this round are not committed (on `multi-tu-verification`): OC forward values,
 IDL po edges, FR enumeration. The multi-threaded part is written up for another agent in
 `/data/shared/handoff/oc-forward-values-multithreaded.md`.
+
+## Verdict on `cwe125` (2026-11-12)
+
+**Result.** `false(valid-deref)` (BenchExec: correct). The counterexample is 12 BMC steps (block
+boundaries). It ends in `get_raw_header` at `nosi.c:22829`, `memcpy(r10568, t10569, 8)`:
+
+- the session-id byte is `1`, so `128 > session_id` holds and the 8-byte branch is taken;
+- `buf_` (`t10569`) is `0xBB000000`, the start of its segment, and the size ghost there holds 5
+  (size + 1), so the object is 4 bytes;
+- the 8-byte read covers offsets 0 to 7, and offsets 4 to 7 are past the object.
+
+This matches the ASan report ([Witness Traces](Witness-Traces#experiment-10--micro-xrce-dds-agent-inputmessageget_raw_header)).
+
+**Configuration** (BenchCloud, 16 cores, 128 GB, 4 h limit; one run):
+
+```
+--memory-model bytes --arithmetic bitvector --memory-init ZERO --memory-segments --prove-stack-accesses
+--backend BOUNDED --force-unroll 5 --block-encoding --no-induction --no-interpolation
+--bmc-solver JavaSMT:MATHSAT5 --cex-solver JavaSMT:MATHSAT5 --check-derefs-at-lines 22829
+--property valid-memsafety.prp
+```
+
+`--check-derefs-at-lines 22829` checks only the dereferences on that line and no frees or leaks.
+An Unsafe verdict then still means an invalid dereference, and the counterexample shows it is the
+targeted one. Checking every dereference timed out at BMC step 14.
+
+**Cost.** BMC found the counterexample in about 1,680 s (backend time). An earlier run of the same
+BMC with an older jar peaked at 104 GB. Concretization replayed the BMC model without a solver.
+Wall time 1,918 s, CPU time 1,446 s.
+
+**What it took.** Each item was a blocker on the way:
+
+| Problem | Effect | Fix |
+|---|---|---|
+| cir2c matched `catch` clauses by exact type only | an exception caught by a base class escaped, and every trace went down the exception path | match base classes through the typeinfo bases (cir2c#19) |
+| cir2c virtual calls were generic unknown calls | Theta's indirect-call dispatch had every same-arity function as a target, which blew up the model | closed-world devirtualization: a direct dispatch over the classes that are constructed (uncommitted) |
+| Theta's typed indirect-call filter (branch only, fe9f9c2e16) | calls to `void`, `long` and pointer functions were dropped under bitvector arithmetic: **wrong Safe verdicts** | dispatch by arity again, with explicit argument and return conversions (uncommitted) |
+| Theta's JavaSMT model extraction for arrays | `ClassCastException` while building the counterexample; cvc5 constant arrays not translated | evaluate and simplify the array term; translate `(as const ...)` (uncommitted) |
+| Theta's concretizer solved the trace again from scratch | the interpolating check crashed (legacy Z3) or ran past 4 h | replay the backend's model: havoc values and states come from the BMC model (theta#822) |
+| BenchCloud result collection | no trace file came back | one `<resultfiles>` pattern (the vcloud client takes only one) |
 
 ## Theta defects found and fixed
 
