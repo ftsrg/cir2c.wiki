@@ -1,0 +1,21 @@
+- entry_type: 'invariant_set'
+  metadata:
+    format_version: '2.1'
+    uuid: '63f54c87-6413-412d-85e8-f5a6992f44ed'
+    creation_time: '2026-11-07T19:17:47Z'
+    producer:
+      name: 'Theta'
+      version: 'no version found'
+    task:
+      input_files:
+      - 'setstr0.c'
+      input_file_hashes:
+        'setstr0.c': '5fcb61540f4086308c44ad6a6a8b32fd547a42f844f55625aa4e79cb50626d72'
+      specification: 'CHECK( init(main()), LTL(G valid-free) )
+
+        CHECK( init(main()), LTL(G valid-deref) )
+
+        CHECK( init(main()), LTL(G valid-memtrack) )'
+      data_model: 'LP64'
+      language: 'C'
+  content: []

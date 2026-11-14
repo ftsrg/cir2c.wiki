@@ -1,0 +1,25 @@
+- entry_type: 'violation_sequence'
+  metadata:
+    format_version: '2.1'
+    uuid: 'ba8da920-28e3-4344-ae1c-ab453af46317'
+    creation_time: '2026-11-07T14:59:20Z'
+    producer:
+      name: 'Theta'
+      version: 'no version found'
+    task:
+      input_files:
+      - 'setstr_oob0.c'
+      input_file_hashes:
+        'setstr_oob0.c': '5941bfdc91c9723eaf7ae513edb7508fec201779f0f5502db0af5435f73797af'
+      specification: 'CHECK( init(main()), LTL(G valid-deref) )'
+      data_model: 'LP64'
+      language: 'C'
+  content:
+  - segment:
+    - waypoint:
+        type: 'target'
+        location:
+          file_name: 'setstr_oob0.c'
+          line: 11153
+          column: 18
+        action: 'follow'

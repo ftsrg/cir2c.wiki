@@ -1,0 +1,769 @@
+@startuml
+hnote over 0
+int main() {
+bb6319: ;
+  int __retval6320;
+  struct tinyxml2__StrPair p6321;
+  int c6322 = 0;
+  __retval6320 = c6322;
+  tinyxml2__StrPair__StrPair(&p6321);
+    char* cast6323 = (char*)&(_str_54);
+    int c6324 = 0;
+    tinyxml2__StrPair__SetStr(&p6321, cast6323, c6324);
+    char* t6325 = p6321._start;
+    char* c6326 = ((void*)0);
+    _Bool c6327 = ((t6325 != c6326)) ? 1 : 0;
+    if (c6327) {
+      {
+        operator_delete__(t6325);
+      }
+    }
+    int c6328 = 0;
+    __retval6320 = c6328;
+    int t6329 = __retval6320;
+    int ret_val6330 = t6329;
+    {
+      tinyxml2__StrPair___StrPair(&p6321);
+    }
+    return ret_val6330;
+  int t6331 = __retval6320;
+  return t6331;
+}
+endhnote
+hnote over 0
+int main() {
+bb6319: ;
+  int __retval6320;
+  struct tinyxml2__StrPair p6321;
+  int c6322 = 0;
+  __retval6320 = c6322;
+  tinyxml2__StrPair__StrPair(&p6321);
+    char* cast6323 = (char*)&(_str_54);
+    int c6324 = 0;
+    tinyxml2__StrPair__SetStr(&p6321, cast6323, c6324);
+    char* t6325 = p6321._start;
+    char* c6326 = ((void*)0);
+    _Bool c6327 = ((t6325 != c6326)) ? 1 : 0;
+    if (c6327) {
+      {
+        operator_delete__(t6325);
+      }
+    }
+    int c6328 = 0;
+    __retval6320 = c6328;
+    int t6329 = __retval6320;
+    int ret_val6330 = t6329;
+    {
+      tinyxml2__StrPair___StrPair(&p6321);
+    }
+    return ret_val6330;
+  int t6331 = __retval6320;
+  return t6331;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__StrPair(struct tinyxml2__StrPair* v1604) {
+bb1605: ;
+  struct tinyxml2__StrPair* this1606;
+  this1606 = v1604;
+  struct tinyxml2__StrPair* t1607 = this1606;
+  int c1608 = 0;
+  t1607->_flags = c1608;
+  char* c1609 = ((void*)0);
+  t1607->_start = c1609;
+  char* c1610 = ((void*)0);
+  t1607->_end = c1610;
+  return;
+}
+endhnote
+hnote over 0
+void tinyxml2__StrPair__StrPair(struct tinyxml2__StrPair* v1604) {
+bb1605: ;
+  struct tinyxml2__StrPair* this1606;
+  this1606 = v1604;
+  struct tinyxml2__StrPair* t1607 = this1606;
+  int c1608 = 0;
+  t1607->_flags = c1608;
+  char* c1609 = ((void*)0);
+  t1607->_start = c1609;
+  char* c1610 = ((void*)0);
+  t1607->_end = c1610;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__StrPair(struct tinyxml2__StrPair* v1604) {
+bb1605: ;
+  struct tinyxml2__StrPair* this1606;
+  this1606 = v1604;
+  struct tinyxml2__StrPair* t1607 = this1606;
+  int c1608 = 0;
+  t1607->_flags = c1608;
+  char* c1609 = ((void*)0);
+  t1607->_start = c1609;
+  char* c1610 = ((void*)0);
+  t1607->_end = c1610;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__SetStr(struct tinyxml2__StrPair* v40, char* v41, int v42) {
+bb43: ;
+  struct tinyxml2__StrPair* this44;
+  char* str45;
+  int flags46;
+  unsigned long len47;
+  char* __new_result48;
+  this44 = v40;
+  str45 = v41;
+  flags46 = v42;
+  struct tinyxml2__StrPair* t49 = this44;
+    do {
+      _Bool c50 = 0;
+      if (!c50) break;
+    } while (1);
+  tinyxml2__StrPair__Reset(t49);
+  char* t51 = str45;
+  unsigned long r52 = strlen(t51);
+  len47 = r52;
+    do {
+      _Bool c53 = 0;
+      if (!c53) break;
+    } while (1);
+  unsigned long t54 = len47;
+  unsigned long c55 = 1;
+  unsigned long b56 = t54 + c55;
+  void* r57 = operator_new__(b56);
+    char* cast58 = (char*)r57;
+    __new_result48 = cast58;
+  char* t59 = __new_result48;
+  t49->_start = t59;
+  char* t60 = t49->_start;
+  char* t61 = str45;
+  unsigned long t62 = len47;
+  unsigned long c63 = 1;
+  unsigned long b64 = t62 + c63;
+  void* r65 = memcpy(t60, t61, b64);
+  char* t66 = t49->_start;
+  unsigned long t67 = len47;
+  char* ptr68 = &(t66)[t67];
+  t49->_end = ptr68;
+  int t69 = flags46;
+  int c70 = 512;
+  int b71 = t69 | c70;
+  t49->_flags = b71;
+  return;
+}
+endhnote
+hnote over 0
+void tinyxml2__StrPair__SetStr(struct tinyxml2__StrPair* v40, char* v41, int v42) {
+bb43: ;
+  struct tinyxml2__StrPair* this44;
+  char* str45;
+  int flags46;
+  unsigned long len47;
+  char* __new_result48;
+  this44 = v40;
+  str45 = v41;
+  flags46 = v42;
+  struct tinyxml2__StrPair* t49 = this44;
+    do {
+      _Bool c50 = 0;
+      if (!c50) break;
+    } while (1);
+  tinyxml2__StrPair__Reset(t49);
+  char* t51 = str45;
+  unsigned long r52 = strlen(t51);
+  len47 = r52;
+    do {
+      _Bool c53 = 0;
+      if (!c53) break;
+    } while (1);
+  unsigned long t54 = len47;
+  unsigned long c55 = 1;
+  unsigned long b56 = t54 + c55;
+  void* r57 = operator_new__(b56);
+    char* cast58 = (char*)r57;
+    __new_result48 = cast58;
+  char* t59 = __new_result48;
+  t49->_start = t59;
+  char* t60 = t49->_start;
+  char* t61 = str45;
+  unsigned long t62 = len47;
+  unsigned long c63 = 1;
+  unsigned long b64 = t62 + c63;
+  void* r65 = memcpy(t60, t61, b64);
+  char* t66 = t49->_start;
+  unsigned long t67 = len47;
+  char* ptr68 = &(t66)[t67];
+  t49->_end = ptr68;
+  int t69 = flags46;
+  int c70 = 512;
+  int b71 = t69 | c70;
+  t49->_flags = b71;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__Reset(struct tinyxml2__StrPair* v4) {
+bb5: ;
+  struct tinyxml2__StrPair* this6;
+  this6 = v4;
+  struct tinyxml2__StrPair* t7 = this6;
+    int t8 = t7->_flags;
+    int c9 = 512;
+    int b10 = t8 & c9;
+    _Bool cast11 = (_Bool)b10;
+    if (cast11) {
+      char* t12 = t7->_start;
+      char* c13 = ((void*)0);
+      _Bool c14 = ((t12 != c13)) ? 1 : 0;
+      if (c14) {
+        {
+          operator_delete__(t12);
+        }
+      }
+    }
+  int c15 = 0;
+  t7->_flags = c15;
+  char* c16 = ((void*)0);
+  t7->_start = c16;
+  char* c17 = ((void*)0);
+  t7->_end = c17;
+  return;
+}
+endhnote
+hnote over 0
+void tinyxml2__StrPair__Reset(struct tinyxml2__StrPair* v4) {
+bb5: ;
+  struct tinyxml2__StrPair* this6;
+  this6 = v4;
+  struct tinyxml2__StrPair* t7 = this6;
+    int t8 = t7->_flags;
+    int c9 = 512;
+    int b10 = t8 & c9;
+    _Bool cast11 = (_Bool)b10;
+    if (cast11) {
+      char* t12 = t7->_start;
+      char* c13 = ((void*)0);
+      _Bool c14 = ((t12 != c13)) ? 1 : 0;
+      if (c14) {
+        {
+          operator_delete__(t12);
+        }
+      }
+    }
+  int c15 = 0;
+  t7->_flags = c15;
+  char* c16 = ((void*)0);
+  t7->_start = c16;
+  char* c17 = ((void*)0);
+  t7->_end = c17;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__Reset(struct tinyxml2__StrPair* v4) {
+bb5: ;
+  struct tinyxml2__StrPair* this6;
+  this6 = v4;
+  struct tinyxml2__StrPair* t7 = this6;
+    int t8 = t7->_flags;
+    int c9 = 512;
+    int b10 = t8 & c9;
+    _Bool cast11 = (_Bool)b10;
+    if (cast11) {
+      char* t12 = t7->_start;
+      char* c13 = ((void*)0);
+      _Bool c14 = ((t12 != c13)) ? 1 : 0;
+      if (c14) {
+        {
+          operator_delete__(t12);
+        }
+      }
+    }
+  int c15 = 0;
+  t7->_flags = c15;
+  char* c16 = ((void*)0);
+  t7->_start = c16;
+  char* c17 = ((void*)0);
+  t7->_end = c17;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void* operator_new__(unsigned long p0) { void *r = malloc(p0); if (!r) abort(); return r; }
+endhnote
+hnote over 0
+void* operator_new__(unsigned long p0) { void *r = malloc(p0); if (!r) abort(); return r; }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void* operator_new__(unsigned long p0) { void *r = malloc(p0); if (!r) abort(); return r; }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__SetStr(struct tinyxml2__StrPair* v40, char* v41, int v42) {
+bb43: ;
+  struct tinyxml2__StrPair* this44;
+  char* str45;
+  int flags46;
+  unsigned long len47;
+  char* __new_result48;
+  this44 = v40;
+  str45 = v41;
+  flags46 = v42;
+  struct tinyxml2__StrPair* t49 = this44;
+    do {
+      _Bool c50 = 0;
+      if (!c50) break;
+    } while (1);
+  tinyxml2__StrPair__Reset(t49);
+  char* t51 = str45;
+  unsigned long r52 = strlen(t51);
+  len47 = r52;
+    do {
+      _Bool c53 = 0;
+      if (!c53) break;
+    } while (1);
+  unsigned long t54 = len47;
+  unsigned long c55 = 1;
+  unsigned long b56 = t54 + c55;
+  void* r57 = operator_new__(b56);
+    char* cast58 = (char*)r57;
+    __new_result48 = cast58;
+  char* t59 = __new_result48;
+  t49->_start = t59;
+  char* t60 = t49->_start;
+  char* t61 = str45;
+  unsigned long t62 = len47;
+  unsigned long c63 = 1;
+  unsigned long b64 = t62 + c63;
+  void* r65 = memcpy(t60, t61, b64);
+  char* t66 = t49->_start;
+  unsigned long t67 = len47;
+  char* ptr68 = &(t66)[t67];
+  t49->_end = ptr68;
+  int t69 = flags46;
+  int c70 = 512;
+  int b71 = t69 | c70;
+  t49->_flags = b71;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void operator_delete__(void* p0) { free(p0); }
+endhnote
+hnote over 0
+void operator_delete__(void* p0) { free(p0); }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void operator_delete__(void* p0) { free(p0); }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair___StrPair(struct tinyxml2__StrPair* p0) { tinyxml2__StrPair___StrPair_2(p0); }
+endhnote
+hnote over 0
+void tinyxml2__StrPair___StrPair(struct tinyxml2__StrPair* p0) { tinyxml2__StrPair___StrPair_2(p0); }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair___StrPair_2(struct tinyxml2__StrPair* v0) {
+bb1: ;
+  struct tinyxml2__StrPair* this2;
+  this2 = v0;
+  struct tinyxml2__StrPair* t3 = this2;
+  tinyxml2__StrPair__Reset(t3);
+  return;
+}
+endhnote
+hnote over 0
+void tinyxml2__StrPair___StrPair_2(struct tinyxml2__StrPair* v0) {
+bb1: ;
+  struct tinyxml2__StrPair* this2;
+  this2 = v0;
+  struct tinyxml2__StrPair* t3 = this2;
+  tinyxml2__StrPair__Reset(t3);
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void tinyxml2__StrPair__Reset(struct tinyxml2__StrPair* v4) {
+bb5: ;
+  struct tinyxml2__StrPair* this6;
+  this6 = v4;
+  struct tinyxml2__StrPair* t7 = this6;
+    int t8 = t7->_flags;
+    int c9 = 512;
+    int b10 = t8 & c9;
+    _Bool cast11 = (_Bool)b10;
+    if (cast11) {
+      char* t12 = t7->_start;
+      char* c13 = ((void*)0);
+      _Bool c14 = ((t12 != c13)) ? 1 : 0;
+      if (c14) {
+        {
+          operator_delete__(t12);
+        }
+      }
+    }
+  int c15 = 0;
+  t7->_flags = c15;
+  char* c16 = ((void*)0);
+  t7->_start = c16;
+  char* c17 = ((void*)0);
+  t7->_end = c17;
+  return;
+}
+endhnote
+hnote over 0
+void tinyxml2__StrPair__Reset(struct tinyxml2__StrPair* v4) {
+bb5: ;
+  struct tinyxml2__StrPair* this6;
+  this6 = v4;
+  struct tinyxml2__StrPair* t7 = this6;
+    int t8 = t7->_flags;
+    int c9 = 512;
+    int b10 = t8 & c9;
+    _Bool cast11 = (_Bool)b10;
+    if (cast11) {
+      char* t12 = t7->_start;
+      char* c13 = ((void*)0);
+      _Bool c14 = ((t12 != c13)) ? 1 : 0;
+      if (c14) {
+        {
+          operator_delete__(t12);
+        }
+      }
+    }
+  int c15 = 0;
+  t7->_flags = c15;
+  char* c16 = ((void*)0);
+  t7->_start = c16;
+  char* c17 = ((void*)0);
+  t7->_end = c17;
+  return;
+}
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+void operator_delete__(void* p0) { free(p0); }
+endhnote
+hnote over 0
+void operator_delete__(void* p0) { free(p0); }
+endhnote
+hnote over 0
+<unknown>
+endhnote
+hnote over 0
+<unknown>
+endhnote
+@enduml

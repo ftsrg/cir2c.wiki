@@ -1,0 +1,36 @@
+- entry_type: 'violation_sequence'
+  metadata:
+    format_version: '2.1'
+    uuid: 'd6d6f0e9-0a3c-4211-967e-34831cf42925'
+    creation_time: '2026-11-07T14:57:43Z'
+    producer:
+      name: 'Theta'
+      version: 'no version found'
+    task:
+      input_files:
+      - 'setstr_df0.c'
+      input_file_hashes:
+        'setstr_df0.c': 'b3e3eca06245f1587afb08534cd0f7e515a499b38a68e60f6950fdeab56c9a3c'
+      specification: 'CHECK( init(main()), LTL(G valid-free) )'
+      data_model: 'LP64'
+      language: 'C'
+  content:
+  - segment:
+    - waypoint:
+        type: 'assumption'
+        constraint:
+          value: '1'
+          format: 'c_expression'
+        location:
+          file_name: 'setstr_df0.c'
+          line: 305
+          column: 36
+        action: 'follow'
+  - segment:
+    - waypoint:
+        type: 'target'
+        location:
+          file_name: 'setstr_df0.c'
+          line: 305
+          column: 36
+        action: 'follow'

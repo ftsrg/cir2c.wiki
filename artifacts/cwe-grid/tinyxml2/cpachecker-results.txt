@@ -1,0 +1,12 @@
+cwe_tx_cwe121 rc=0 9s Verification result: TRUE. No property violation found by chosen configuration. 
+cwe_tx_cwe122 rc=0 9s Verification result: FALSE. Property violation (valid-deref: invalid pointer dereference in line 11154) found by chosen configuration. 
+cwe_tx_cwe124 rc=0 7s Verification result: FALSE. Property violation (valid-deref: invalid pointer dereference in line 11154) found by chosen configuration. 
+cwe_tx_cwe125 rc=0 7s Verification result: FALSE. Property violation (valid-deref: invalid pointer dereference in line 11153) found by chosen configuration. 
+cwe_tx_cwe401 rc=0 7s Verification result: FALSE. Property violation (valid-memtrack) found by chosen configuration. 
+cwe_tx_cwe415 rc=0 7s Verification result: FALSE. Property violation (valid-free: invalid pointer free in line 305) found by chosen configuration. 
+cwe_tx_cwe476 rc=1 7s  Exception in thread "main" java.lang.IllegalArgumentException
+cwe_tx_cwe416 rc=0 7s Verification result: FALSE. Property violation (valid-deref: invalid pointer dereference in line 11157) found by chosen configuration. 
+cwe_tx_cwe590 rc=0 6s Verification result: FALSE. Property violation (valid-free: invalid pointer free in line 306) found by chosen configuration. 
+cwe_tx_cwe761 rc=0 7s Verification result: FALSE. Property violation (valid-free: invalid pointer free in line 306) found by chosen configuration. 
+cwe_tx_safe0 rc=0 6s Verification result: FALSE. Property violation (valid-deref: invalid pointer dereference in line 11153) found by chosen configuration. 
+cwe_tx_safe1 rc=0 5s Verification result: TRUE. No property violation found by chosen configuration. 

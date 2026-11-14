@@ -1,0 +1,17 @@
+- function: 'Buf__Buf'
+  parameters: ['this', 'src', 'n']
+  states: 2
+  invariant: '(and (= (+ Buf__Buf::this -4099) 0) (not (<= Buf__Buf::this 4098)) (not (<= 0 (+ Buf__Buf::this -4100))))'
+- function: 'Buf___Buf'
+  parameters: ['this']
+  states: 2
+  invariant: '(= Buf___Buf::this 4099)'
+- function: 'Buf__get'
+  parameters: ['this', 'i']
+  states: 2
+  invariant: '(= Buf__get::this 4099)'
+- function: 'main'
+  parameters: []
+  states: 1
+  invariant: 'true'
+  c_expression: '1'

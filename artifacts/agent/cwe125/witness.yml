@@ -1,0 +1,25 @@
+- entry_type: 'violation_sequence'
+  metadata:
+    format_version: '2.1'
+    uuid: '15ac99f7-1d63-47bd-968d-2643058843ce'
+    creation_time: '2026-11-12T14:35:53Z'
+    producer:
+      name: 'Theta'
+      version: 'no version found'
+    task:
+      input_files:
+      - 'cwe125_nosi.c'
+      input_file_hashes:
+        'cwe125_nosi.c': 'cb30afc6cddecb3489ae51f16bc9dd3f19a2d4a54b5486b7bfebffdb8b8394bd'
+      specification: 'CHECK( init(main()), LTL(G valid-deref) )'
+      data_model: 'LP64'
+      language: 'C'
+  content:
+  - segment:
+    - waypoint:
+        type: 'target'
+        location:
+          file_name: 'cwe125_nosi.c'
+          line: 22829
+          column: 22
+        action: 'follow'

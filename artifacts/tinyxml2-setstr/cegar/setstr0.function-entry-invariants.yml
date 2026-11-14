@@ -1,0 +1,34 @@
+- function: 'main'
+  parameters: []
+  states: 1
+  invariant: 'true'
+  c_expression: '1'
+- function: 'operator_delete__'
+  parameters: ['p0']
+  states: 1
+  invariant: '(= operator_delete__::p0 #b0000000000000000000000000000000000000000000000000001000000001100)'
+- function: 'operator_new__'
+  parameters: ['p0']
+  states: 1
+  invariant: '(= operator_new__::p0 #b0000000000000000000000000000000000000000000000000000000000000001)'
+  c_expression: '(((unsigned long long)p0) == 1ULL)'
+- function: 'tinyxml2__StrPair__Reset'
+  parameters: ['v4']
+  states: 2
+  invariant: '(= tinyxml2__StrPair__Reset::v4 #b0000000000000000000000000000000000000000000000000001000000001000)'
+- function: 'tinyxml2__StrPair__SetStr'
+  parameters: ['v40', 'v41', 'v42']
+  states: 1
+  invariant: '(and (= tinyxml2__StrPair__SetStr::v40 #b0000000000000000000000000000000000000000000000000001000000001000) (= tinyxml2__StrPair__SetStr::v41 #b0000000000000000000000000000000000000000000000000001000000000010) (= tinyxml2__StrPair__SetStr::v42 #b00000000000000000000000000000000))'
+- function: 'tinyxml2__StrPair__StrPair'
+  parameters: ['v1604']
+  states: 1
+  invariant: '(= tinyxml2__StrPair__StrPair::v1604 #b0000000000000000000000000000000000000000000000000001000000001000)'
+- function: 'tinyxml2__StrPair___StrPair'
+  parameters: ['p0']
+  states: 1
+  invariant: '(= tinyxml2__StrPair___StrPair::p0 #b0000000000000000000000000000000000000000000000000001000000001000)'
+- function: 'tinyxml2__StrPair___StrPair_2'
+  parameters: ['v0']
+  states: 1
+  invariant: '(= tinyxml2__StrPair___StrPair_2::v0 #b0000000000000000000000000000000000000000000000000001000000001000)'

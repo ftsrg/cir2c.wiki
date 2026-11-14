@@ -1,0 +1,8 @@
+// CWE mutant of the Agent InputMessage harness: control: parse a CREATE_CLIENT message
+#include <uxr/agent/message/InputMessage.hpp>
+using eprosima::uxr::InputMessage;
+int main() {
+  uint8_t raw[12] = {0x81, 0x00, 0x00, 0x00,  0x00, 0x01, 0x04, 0x00,  0x00, 0x00, 0x00, 0x00};
+  InputMessage msg(raw, sizeof raw);
+  return msg.is_valid_xrce_message() ? 0 : 1;
+}

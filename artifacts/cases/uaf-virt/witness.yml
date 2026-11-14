@@ -1,0 +1,25 @@
+- entry_type: 'violation_sequence'
+  metadata:
+    format_version: '2.1'
+    uuid: 'f558c9af-1cfa-43dc-bf31-5f5ea5b0bbc1'
+    creation_time: '2026-10-27T09:40:59Z'
+    producer:
+      name: 'Theta'
+      version: 'no version found'
+    task:
+      input_files:
+      - 'merged.vf.i'
+      input_file_hashes:
+        'merged.vf.i': '8987ea7beb941a0cb82bbbe4c09d4ca64e81395057d3a72ce345834fd6641a0d'
+      specification: 'CHECK( init(main()), LTL(G valid-deref) )'
+      data_model: 'LP64'
+      language: 'C'
+  content:
+  - segment:
+    - waypoint:
+        type: 'target'
+        location:
+          file_name: 'merged.vf.i'
+          line: 69
+          column: 3
+        action: 'follow'
