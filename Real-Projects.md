@@ -120,7 +120,7 @@ quadratic print on every operation (900 s → 35 s on one TU).
   translated test runner crashes on this, so its XCFAs are parse results only.
 - **Real libc++ Agent, path 2.** Theta refuses `pthread_create` when the start routine is a
   variable, which libc++'s wrapper makes it.
-- **Virtual inheritance.** cir2c does not lower VTTs.
+- **Virtual inheritance.** Before commit `48be3ff` (on `icse27-camera-ready`), cir2c did not lower VTTs.
 - **`_Thread_local`** in a program with threads is refused by Theta.
 
 ## Reproduce

@@ -29,7 +29,8 @@ Checked by running translated code against native builds:
 
 With the models jsoncpp's four TUs merge, which they do not with real libc++ (see
 [Pipeline](Pipeline#what-cir-merge-accepts)). The models avoid virtual inheritance in the stream
-classes, since cir2c does not lower construction tables (VTTs).
+classes, since cir2c did not lower construction tables (VTTs) before commit `48be3ff` (on
+`icse27-camera-ready`).
 
 ## First version: what it changed
 

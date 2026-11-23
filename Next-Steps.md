@@ -19,7 +19,7 @@
 1. Filter indirect-call candidates by signature, soundly under bitvector arithmetic.
 2. Run the Agent's translation against a native build, with models of the clock and sockets.
 3. Teach Theta `pthread_create` through a variable, for real libc++.
-4. VTTs in cir2c, then a shared `basic_ios` in the stream models.
+4. A shared `basic_ios` in the stream models. cir2c lowers VTTs from commit `48be3ff` on `icse27-camera-ready`.
 5. Name the TU's C file in witnesses from the multi-TU frontend.
 
 ## Corpora

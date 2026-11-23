@@ -10,8 +10,9 @@ Known limits of each tool in the pipeline, as seen on the programs of these page
   union member, a struct with a nested `std::string` in cpp-httplib. `--no-call-conv-lowering`
   gets past it and is **unsound**: an object with a move constructor is passed as a bitwise copy
   and destroyed twice.
-- **Virtual inheritance.** Construction tables (VTTs) are not lowered; such a program crashes
-  when translated.
+- **Virtual inheritance.** Construction tables (VTTs) were not lowered before commit `48be3ff`
+  (on `icse27-camera-ready`), so a program with a virtual base could not be translated on the
+  earlier branches.
 - **Sanitizers.** ASan is an LLVM pass and CIRGen drops the UBSan flags, so no sanitizer
   instrumentation reaches the C.
 
