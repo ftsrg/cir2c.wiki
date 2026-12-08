@@ -13,7 +13,7 @@ TUn.cpp ─┘   (+ libc++ operational models)
 **Getting the TUs of a project:** run its build under `CodeChecker log` to get a
 `compile_commands.json` with every TU and its flags, from any build system, then turn it into
 per-TU or merged CIR with `scripts/compile-commands.py`: cir2c README,
-[5.8](https://github.com/ftsrg/cir2c#58-translate-the-units-of-a-build) ([cir2c#36](https://github.com/ftsrg/cir2c/pull/36)). Results on the Agent:
+[5.8](https://github.com/ftsrg/cir2c#58-translate-the-units-of-a-build). Results on the Agent:
 [Collecting TUs](Collecting-TUs).
 
 ## Results in brief

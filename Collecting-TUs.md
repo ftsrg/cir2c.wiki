@@ -2,7 +2,7 @@
 
 How to get a `compile_commands.json` with CodeChecker and turn it into per-TU or merged CIR is in
 the cir2c README, [5.8 Translate the units of a build](https://github.com/ftsrg/cir2c#58-translate-the-units-of-a-build)
-(`scripts/compile-commands.py`, `run-cir2c.sh --emit-cir`; [cir2c#36](https://github.com/ftsrg/cir2c/pull/36) until it is merged).
+(`scripts/compile-commands.py`, `run-cir2c.sh --emit-cir`).
 
 ## Micro XRCE-DDS Agent
 
