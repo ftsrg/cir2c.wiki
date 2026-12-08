@@ -12,7 +12,9 @@ TUn.cpp ─┘   (+ libc++ operational models)
 
 **Getting the TUs of a project:** run its build under `CodeChecker log` to get a
 `compile_commands.json` with every TU and its flags, from any build system, then turn it into
-cir2c commands. See [Collecting TUs](Collecting-TUs).
+per-TU or merged CIR with `scripts/compile-commands.py`: cir2c README,
+[5.8](https://github.com/ftsrg/cir2c#58-translate-the-units-of-a-build) ([cir2c#36](https://github.com/ftsrg/cir2c/pull/36)). Results on the Agent:
+[Collecting TUs](Collecting-TUs).
 
 ## Results in brief
 
@@ -40,7 +42,7 @@ Every verdict, with its configuration: [Results](Results).
 
 | Page | Content |
 |---|---|
-| [Collecting TUs](Collecting-TUs) | a `compile_commands.json` from any build with CodeChecker, and cir2c commands from it |
+| [Collecting TUs](Collecting-TUs) | CodeChecker's `compile_commands.json` of the Agent, translated per TU and merged |
 | [Pipeline](Pipeline) | building and running cir2c, cir-merge, the operational models, Theta and CPAchecker |
 | [Results](Results) | all verdicts on one page |
 | [Small multi-TU cases](Small-Multi-TU-Cases) | 2-TU use-after-free and out-of-bounds programs, the Theta 8.4.0 soundness gap |

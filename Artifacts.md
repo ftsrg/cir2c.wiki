@@ -8,12 +8,6 @@ Clone everything with `git clone https://github.com/ftsrg/cir2c.wiki.git`.
 Witnesses are in the SV-COMP formats: `witness.yml` is a violation or correctness witness 2.1,
 `.graphml` is the 1.0 format. `trace-c.plantuml` is Theta's concrete trace over C statements.
 
-## Collecting TUs
-
-[Collecting TUs](Collecting-TUs).
-
-- **compile_commands.json to run-cir2c.sh commands**: [`ccdb2cir2c.py`](https://raw.githubusercontent.com/wiki/ftsrg/cir2c/artifacts/collect/ccdb2cir2c.py) (3 KB)
-
 ## Small multi-TU cases
 
 [Small multi-TU cases](Small-Multi-TU-Cases).
